@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Trust Hire</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="portal-wrapper">
+        <!-- System Top Branding Header -->
+        <header class="portal-header">
+             <div class="sidebar-brand-box" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 15px 20px;">
+    
+    <!-- Flashy Premium Typographic Logo -->
+    <div class="brand-text-logo" style="font-size: 1.6rem; font-weight: 500; letter-spacing: -0.5px; font-family: 'Segoe UI', system-ui, sans-serif; display: flex; align-items: center; user-select: none;">
+        <!-- Clean, crisp white for 'Trust' -->
+        <span style="color: #FFFFFF; font-weight: 400;">Trust</span>
+        <!-- Bold, flashy neon gradient text for 'Hire' -->
+        <span style="font-weight: 800; background: linear-gradient(135deg, #22D3EE 0%, #0D9488 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 8px rgba(34, 211, 238, 0.15)); margin-left: 2px;">Hire</span>
+    </div>
+    
+    <button class="mobile-close-btn" onclick="toggleSidebar()"><i class="fa-solid fa-xmark"></i></button>
+</div>
+        </header>
+
+        <!-- Main Center Area -->
+        <main class="portal-main">
+            <div class="intro-heading">
+                <h1>Choose Your Gateway</h1>
+                <p>Welcome to the ecosystem. Select your portal instance to securely manage contracts, identities, and active workspaces.</p>
+            </div>
+
+            <!-- Double Interactive Gateway Cards -->
+            <div class="gateway-grid">
+                
+                <!-- Employee Portal Card -->
+                <div class="gateway-card" onclick="selectPortal('EMPLOYEE', 'auth.html')">
+                    <div class="card-glow-effect"></div>
+                    <div class="card-content">
+                        <div class="portal-icon employee-theme">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <h3>Talent & Professionals</h3>
+                        <p>Access your secure identity profile, verify credentials, manage active compliance tokens, and view signed contracts.</p>
+                        <div class="action-indicator">
+                            <span>Enter Employee Portal</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Employer Portal Card -->
+                <div class="gateway-card" onclick="selectPortal('EMPLOYER', 'employer-auth.html')">
+                    <div class="card-glow-effect"></div>
+                    <div class="card-content">
+                        <div class="portal-icon employer-theme">
+                            <i class="fa-solid fa-building-shield"></i>
+                        </div>
+                        <h3>Enterprise & Employers</h3>
+                        <p>Deploy workforce verification parameters, execute smart legal background checks, and monitor team compliance frameworks.</p>
+                        <div class="action-indicator">
+                            <span>Enter Employer Portal</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Portal Subtle Footer Meta -->
+        <footer class="portal-footer">
+            <span>Trust Hire Secured Core Gateway • v2.6.0 © 2026</span>
+        </footer>
+    </div>
+
+<script>
+    function selectPortal(roleType, targetUrl) {
+        // This sets the crucial role state key BEFORE sending them to the login screen
+        // This ensures the logout page later knows exactly who they were!
+        localStorage.setItem('userRole', roleType);
+        
+        // Execute smooth routing transition
+        window.location.href = targetUrl;
+    }
+</script>
+
+</body>
+<style>
+    /* --- STRUCTURAL THEME TOKENS --- */
+    * {
+        margin: 0; padding: 0; box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        background-color: #0B1329; /* Deep dark background */
+        color: #F8FAFC;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+    }
+
+    .portal-wrapper {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        min-height: 100vh;
+        padding: 40px 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    /* --- TOP HEADER NAVIGATION BRANDING --- */
+    .portal-header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 40px;
+    }
+    .brand-logo-block {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        color: #FFFFFF;
+    }
+    .brand-svg {
+        width: 36px;
+        height: 36px;
+        fill: #3B82F6; /* Global accent blue */
+    }
+
+    /* --- CENTER CONTENT ENGINE --- */
+    .portal-main {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 48px;
+        width: 100%;
+    }
+
+    .intro-heading {
+        text-align: center;
+        max-width: 640px;
+    }
+    .intro-heading h1 {
+        font-size: 2.8rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+        margin-bottom: 16px;
+        background: linear-gradient(135deg, #FFFFFF 0%, #94A3B8 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .intro-heading p {
+        font-size: 1.05rem;
+        color: #94A3B8;
+        line-height: 1.6;
+    }
+
+    /* --- CAPTIVATING DOUBLE CARD GRID GRID --- */
+    .gateway-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+        width: 100%;
+        max-width: 900px;
+    }
+
+    .gateway-card {
+        background-color: #17254A; /* Standard architecture dark block */
+        border: 1px solid #243763;
+        border-radius: 16px;
+        padding: 40px 35px;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* Subtle neon glowing backplanes on card touch */
+    .gateway-card:hover {
+        transform: translateY(-8px);
+        border-color: #3B82F6;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(59, 130, 246, 0.15);
+    }
+
+    .card-content {
+        position: relative;
+        z-employerdash: 2;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    /* Iconic Visual Anchors */
+    .portal-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 12px;
+        font-size: 1.8rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 24px;
+        transition: transform 0.3s ease;
+    }
+    .gateway-card:hover .portal-icon {
+        transform: scale(1.1) rotate(3deg);
+    }
+
+    .employee-theme {
+        color: #3B82F6;
+        background-color: rgba(59, 130, 246, 0.1);
+    }
+    .employer-theme {
+        color: #10B981; /* Premium corporate emerald green */
+        background-color: rgba(16, 185, 129, 0.1);
+    }
+
+    .gateway-card h3 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: #FFFFFF;
+    }
+
+    .gateway-card p {
+        font-size: 0.92rem;
+        color: #94A3B8;
+        line-height: 1.6;
+        margin-bottom: 32px;
+        flex-grow: 1;
+    }
+
+    /* Dynamic contextual bottom anchors */
+    .action-indicator {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #3B82F6;
+        border-top: 1px solid #243763;
+        padding-top: 20px;
+        transition: color 0.2s;
+    }
+    .employer-theme ~ .action-indicator {
+        color: #10B981;
+    }
+    
+    .action-indicator i {
+        transition: transform 0.2s ease;
+    }
+    .gateway-card:hover .action-indicator i {
+        transform: translateX(6px);
+    }
+
+    /* --- SYSTEM METADATA BOTTOM PANEL --- */
+    .portal-footer {
+        text-align: center;
+        font-size: 0.8rem;
+        color: #243763;
+        font-weight: 600;
+        margin-top: 40px;
+    }
+
+    /* --- ADAPTIVE PHONE BREAKPOINTS --- */
+    @media (max-width: 768px) {
+        .gateway-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        .intro-heading h1 {
+            font-size: 2.2rem;
+        }
+        .gateway-card {
+            padding: 30px;
+        }
+    }
+</style>
+</html>

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trust Hire - Employer Terminal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="auth-wrapper">
+        <!-- Brand/Marketing Dynamic Side Column -->
+        <div class="auth-brand-side">
+            <div class="brand-header">
+                <svg viewBox="0 0 24 24" class="brand-logo">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                <span>Trust Hire</span>
+                <span class="portal-badge">Employer</span>
+            </div>
+            <div class="brand-marketing-copy">
+                <h2>Deploy Dynamic Teams.<br>Secure Milestone Retainers.</h2>
+                <p>Acquire verified solo taskers, localized artisan work crews, or corporate contract salary professionals backed by cryptographic verification and smart escrow terms.</p>
+            </div>
+            <div class="brand-footer-meta">
+                <span>Trust Hire Node System v2.6.0 © 2026</span>
+            </div>
+        </div>
+
+        <!-- Dynamic Control Interface Card Column -->
+        <div class="auth-form-side">
+            
+            <!-- TOGGLE ROUTING TABS (LOGIN VS SIGNUP) -->
+            <div class="auth-action-toggle-tabs">
+                <button class="auth-tab-btn active" id="tabLogin" onclick="switchAuthMode('LOGIN')">Employer Sign In</button>
+                <button class="auth-tab-btn" id="tabSignup" onclick="switchAuthMode('SIGNUP')">Create Company Node</button>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- 1. SIGN IN (LOGIN) CONTAINER FRAME        -->
+            <!-- ========================================== -->
+            <div class="auth-card-panel active" id="loginFormContainer">
+                <div class="card-intro-block">
+                    <h3>Corporate Terminal Access</h3>
+                    <p>Enter workspace authentication keys to manage active contracts</p>
+                </div>
+
+                <form class="auth-form" onsubmit="event.preventDefault(); window.location.href='employerdash.html';">
+                    <div class="form-field-node">
+                        <label>Corporate Work Email</label>
+                        <div class="input-icon-group">
+                            <i class="fa-solid fa-briefcase"></i>
+                            <input type="email" placeholder="hiring@company.com" required class="auth-input-element">
+                        </div>
+                    </div>
+
+                    <div class="form-field-node">
+                        <div class="field-label-row">
+                            <label>Passphrase Security Key</label>
+                            <a href="#" class="form-context-link">Recover Key</a>
+                        </div>
+                        <div class="input-icon-group">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" placeholder="••••••••••••••••" required class="auth-input-element">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-auth-action-trigger">Authorize Workspace Access</button>
+                </form>
+            </div>
+
+            <!-- ========================================== -->
+            <!-- 2. MULTI-STEP SIGN UP CONTAINER FRAME      -->
+            <!-- ========================================== -->
+            <div class="auth-card-panel" id="signupFormContainer">
+                
+                <!-- Onboarding Progression Indicator Tracker Strip -->
+                <div class="progression-indicator-strip">
+                    <div class="step-dot active" id="dot1"><span>1</span><p>Admin</p></div>
+                    <div class="step-connector" id="line1"></div>
+                    <div class="step-dot" id="dot2"><span>2</span><p>Company</p></div>
+                    <div class="step-connector" id="line2"></div>
+                    <div class="step-dot" id="dot3"><span>3</span><p>Legal ID</p></div>
+                </div>
+
+                <form class="auth-form" id="multiStepForm" onsubmit="event.preventDefault();">
+                    
+                    <!-- STEP 1: CORPORATE ADMIN ROOT USER INFO -->
+                    <div class="form-step-segment active" id="stepSegment1">
+                        <div class="card-intro-block">
+                            <h3>Hiring Authority Profile</h3>
+                            <p>Configure primary admin parameters for authorization nodes</p>
+                        </div>
+
+                        <div class="form-field-node">
+                            <label>Full Legal Name</label>
+                            <div class="input-icon-group">
+                                <i class="fa-solid fa-user-tie"></i>
+                                <input type="text" id="adminName" placeholder="Jane Doe" class="auth-input-element">
+                            </div>
+                        </div>
+
+                        <div class="form-field-node">
+                            <label>Official Work Email</label>
+                            <div class="input-icon-group">
+                                <i class="fa-solid fa-envelope"></i>
+                                <input type="email" id="adminEmail" placeholder="jane.doe@company.com" class="auth-input-element">
+                            </div>
+                        </div>
+
+                        <div class="form-field-node">
+                            <label>Direct Contact Line</label>
+                            <div class="input-icon-group">
+                                <i class="fa-solid fa-phone"></i>
+                                <input type="tel" id="adminPhone" placeholder="+1 (555) 019-9234" class="auth-input-element">
+                            </div>
+                        </div>
+
+                        <div class="form-field-node">
+                            <label>Master Secure Passphrase</label>
+                            <div class="input-icon-group">
+                                <i class="fa-solid fa-lock"></i>
+                                <input type="password" id="adminPassword" placeholder="Minimum 8 characters" class="auth-input-element">
+                            </div>
+                        </div>
+
+                        <div class="form-navigation-row">
+                            <div></div> <!-- Spacer -->
+                            <button type="button" class="btn-step-nav primary" onclick="moveStep(1, 2)">Proceed Next <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: COMPANY PROFILE & WEBSITE MAPPING -->
+                    <div class="form-step-segment" id="stepSegment2">
+                        <div class="card-intro-block">
+                            <h3>Company Architecture</h3>
+                            <p>Map your operational boundaries and organizational metrics</p>
+                        </div>
+
+                        <div class="form-field-node">
+                            <label>Registered Legal Company Name</label>
+                            <div class="input-icon-group">
+                                <i class="fa-solid fa-building"></i>
+                                <input type="text" id="compName" placeholder="Acme Industries Corporation" class="auth-input-element">
+                            </div>
+                        </div>
+
+                        <div class="form-field-node">
+                            <label>Corporate Digital Domain (Website)</label>
+                            <div class="input-icon-group">
+                                <i class="fa-solid fa-globe"></i>
+                                <input type="url" id="compWeb" placeholder="https://acme.corp" class="auth-input-element">
+                            </div>
+                        </div>
+
+                        <div class="form-field-node">
+                            <label>Enterprise Workforce Size</label>
+                            <select id="compSize" class="auth-input-element select-menu">
+                                <option value="">Select workforce volume...</option>
+                                <option>Solo Operator / Startup Core (1-10)</option>
+                                <option>Mid-Scale Enterprise Core (11-99)</option>
+                                <option>Large Scale Industrial Infrastructure (100+)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-navigation-row">
+                            <button type="button" class="btn-step-nav outline" onclick="moveStep(2, 1)"><i class="fa-solid fa-arrow-left"></i> Backward</button>
+                            <button type="button" class="btn-step-nav primary" onclick="moveStep(2, 3)">Proceed Next <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: TAX ID COMPLIANCE & ESCROW AUTHORIZATION -->
+                    <div class="form-step-segment" id="stepSegment3">
+                        <div class="card-intro-block">
+                            <h3>Regulatory & Anti-Fraud Verification</h3>
+                            <p>Provide validation codes to authorize secure contract deployments</p>
+                        </div>
+
+                        <div class="form-field-node">
+                            <label>Corporate Tax ID / EIN / VAT Registration Number</label>
+                            <div class="input-icon-group">
+                                <i class="fa-solid fa-gavel"></i>
+                                <input type="text" id="taxId" placeholder="12-3456789" class="auth-input-element">
+                            </div>
+                        </div>
+
+                        <div class="table-card-panel compliance-alert-box">
+                            <div class="compliance-header">
+                                <i class="fa-solid fa-shield-halved text-warning"></i>
+                                <span>Verification Protocol Disclaimer</span>
+                            </div>
+                            <p>Corporate validation ensures system security against phantom listings. Your credential parameters will remain isolated inside cryptographically structured databases.</p>
+                        </div>
+
+                        <div class="table-card-panel status-sync-agreement-box">
+                            <label class="checkbox-control-wrapper">
+                                <input type="checkbox" id="agreeCompliance" required>
+                                <span class="checkbox-custom-box"></span>
+                                <span class="checkbox-label-text">I attest that the registration fields are accurate and agree to release prompt payments via secure escrow terms</span>
+                            </label>
+                        </div>
+
+                        <div class="form-navigation-row">
+                            <button type="button" class="btn-step-nav outline" onclick="moveStep(3, 2)"><i class="fa-solid fa-arrow-left"></i> Backward</button>
+                            <button type="button" class="btn-step-nav primary success" onclick="finalizeEmployerRegistration()">Initialize Workspace <i class="fa-solid fa-circle-check"></i></button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+<script>
+    // Panel Swapper Logic (Sign In vs Sign Up Tabs)
+    function switchAuthMode(targetMode) {
+        const tabLogin = document.getElementById('tabLogin');
+        const tabSignup = document.getElementById('tabSignup');
+        const loginContainer = document.getElementById('loginFormContainer');
+        const signupContainer = document.getElementById('signupFormContainer');
+
+        if (targetMode === 'LOGIN') {
+            tabLogin.classList.add('active');
+            tabSignup.classList.remove('active');
+            loginContainer.classList.add('active');
+            signupContainer.classList.remove('active');
+        } else {
+            tabSignup.classList.add('active');
+            tabLogin.classList.remove('active');
+            signupContainer.classList.add('active');
+            loginContainer.classList.remove('active');
+        }
+    }
+
+    // Wizard Process Step Orchestration Matrix
+    function moveStep(currentStep, targetStep) {
+        // Validation Barriers before execution pipeline forward progressions
+        if (targetStep > currentStep) {
+            if (currentStep === 1) {
+                const name = document.getElementById('adminName').value.trim();
+                const email = document.getElementById('adminEmail').value.trim();
+                const phone = document.getElementById('adminPhone').value.trim();
+                const pass = document.getElementById('adminPassword').value;
+                if (!name || !email || !phone || !pass) {
+                    alert("Please fill in all core administrative profile fields.");
+                    return;
+                }
+            }
+            if (currentStep === 2) {
+                const cName = document.getElementById('compName').value.trim();
+                const cWeb = document.getElementById('compWeb').value.trim();
+                const cSize = document.getElementById('compSize').value;
+                if (!cName || !cWeb || !cSize) {
+                    alert("Please map your target enterprise infrastructure parameters correctly.");
+                    return;
+                }
+            }
+        }
+
+        // Segment Visibility Switches
+        document.getElementById(`stepSegment${currentStep}`).classList.remove('active');
+        document.getElementById(`stepSegment${targetStep}`).classList.add('active');
+
+        // Dynamically shift indicators status indicators bars
+        for (let i = 1; i <= 3; i++) {
+            const dot = document.getElementById(`dot${i}`);
+            if (i <= targetStep) {
+                dot.classList.add('active');
+            } else {
+                dot.classList.remove('active');
+            }
+            
+            if (i < 3) {
+                const line = document.getElementById(`line${i}`);
+                if (i < targetStep) {
+                    line.classList.add('active');
+                } else {
+                    line.classList.remove('active');
+                }
+            }
+        }
+    }
+
+    // Final Action Finalization Mapping Hook
+    function finalizeEmployerRegistration() {
+        const taxId = document.getElementById('taxId').value.trim();
+        const agreement = document.getElementById('agreeCompliance').checked;
+
+        if (!taxId || !agreement) {
+            alert("Corporate tax validation mapping rules and data statements must be confirmed.");
+            return;
+        }
+
+        window.location.href = 'employerdash.html';
+    }
+</script>
+
+</body>
+<style>
+/* --- CORE SYSTEM LAYOUT PROPERTY TOKENS --- */
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary-blue: #3B82F6;       
+    --primary-hover: #2563EB;      
+    --bg-dark: #0B1329;            
+    --bg-sidebar: #111C38;         
+    --card-dark: #17254A;          
+    --card-highlight: #1E3066;     
+    --text-main: #F8FAFC;          
+    --text-muted: #94A3B8;         
+    --success: #10B981;            
+    --warning: #F59E0B;            
+    --border-color: #243763;       
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+/* --- MASTER CONTAINER WRAPPER PANELS --- */
+.auth-wrapper {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* --- BRAND COLUMN GRAPHICS ASSEMBLY --- */
+.auth-brand-side {
+    background: linear-gradient(135deg, var(--card-dark) 0%, var(--bg-sidebar) 100%);
+    border-right: 1px solid var(--border-color);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+.brand-header { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 700; color: var(--text-main); }
+.brand-logo { width: 32px; height: 32px; fill: var(--primary-blue); }
+.portal-badge { background-color: rgba(245, 158, 11, 0.15); border: 1px solid var(--warning); color: var(--warning); font-size: 0.65rem; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; font-weight: 700; letter-spacing: 0.5px; }
+.brand-marketing-copy h2 { font-size: 2.2rem; font-weight: 800; line-height: 1.2; margin-bottom: 20px; color: #FFFFFF; letter-spacing: -0.5px; }
+.brand-marketing-copy p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; }
+.brand-footer-meta { font-size: 0.78rem; color: var(--border-color); font-weight: 500; }
+
+/* --- INPUTS ROUTING AND MANAGEMENT COLUMNS --- */
+.auth-form-side {
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 720px;
+    width: 100%;
+    justify-self: center;
+}
+
+/* INTERACTION SLIDERS TABS CONTROLS */
+.auth-action-toggle-tabs {
+    display: flex; background-color: var(--bg-sidebar);
+    padding: 6px; border-radius: 10px; border: 1px solid var(--border-color);
+    margin-bottom: 40px; width: 100%; max-width: 460px;
+}
+.auth-tab-btn {
+    flex: 1; padding: 12px; border: none; background: transparent;
+    color: var(--text-muted); font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; border-radius: 6px; transition: all 0.2s;
+}
+.auth-tab-btn.active { background-color: var(--card-highlight); color: var(--text-main); }
+
+/* DATA CONTAINER RENDERS CONTROLS BLOCKS */
+.auth-card-panel { display: none; width: 100%; max-width: 460px; }
+.auth-card-panel.active { display: block; animation: panelFade 0.3s ease-in-out forwards; }
+@keyframes panelFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.card-intro-block { margin-bottom: 24px; }
+.card-intro-block h3 { font-size: 1.4rem; font-weight: 700; color: var(--text-main); }
+.card-intro-block p { font-size: 0.88rem; color: var(--text-muted); margin-top: 4px; }
+
+/* --- INPUT CONTEXT MODULE ATOMS --- */
+.auth-form { display: flex; flex-direction: column; gap: 20px; }
+.form-field-node { display: flex; flex-direction: column; gap: 8px; }
+.form-field-node label { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.field-label-row { display: flex; justify-content: space-between; align-items: center; }
+.form-context-link { font-size: 0.82rem; color: var(--primary-blue); text-decoration: none; }
+.form-context-link:hover { text-decoration: underline; }
+
+.input-icon-group { position: relative; display: flex; align-items: center; }
+.input-icon-group i { position: absolute; left: 14px; color: var(--border-color); font-size: 1rem; transition: color 0.2s; }
+.auth-input-element {
+    width: 100%; background-color: var(--card-dark); border: 1px solid var(--border-color);
+    color: var(--text-main); padding: 12px 14px 12px 42px; border-radius: 8px; font-size: 0.92rem;
+    outline: none; transition: all 0.2s;
+}
+.auth-input-element:focus { border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
+.auth-input-element:focus + i { color: var(--primary-blue); }
+.auth-input-element.select-menu { padding-left: 14px; appearance: none; cursor: pointer; }
+
+/* --- PROGRESS TRACKING SYSTEMS STRIP --- */
+.progression-indicator-strip { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; width: 100%; position: relative; }
+.step-dot { display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; z-employerdash: 2; }
+.step-dot span { width: 28px; height: 28px; border-radius: 50%; background-color: var(--card-dark); border: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.82rem; font-weight: 700; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.step-dot p { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.3px; }
+.step-dot.active span { background-color: var(--primary-blue); border-color: var(--primary-blue); color: #FFFFFF; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15); }
+.step-dot.active p { color: var(--text-main); }
+.step-connector { flex: 1; height: 2px; background-color: var(--border-color); margin-top: -16px; position: relative; z-1; transition: background-color 0.2s; }
+.step-connector.active { background-color: var(--primary-blue); }
+
+.form-step-segment { display: none; }
+.form-step-segment.active { display: flex; flex-direction: column; gap: 20px; animation: panelFade 0.2s ease-in-out; }
+
+/* --- REUSABLE UTILITY SHIELD BOXES --- */
+.table-card-panel {
+    background-color: var(--card-dark); border: 1px solid var(--border-color);
+    padding: 20px; border-radius: 10px;
+}
+.compliance-alert-box { background-color: rgba(245, 158, 11, 0.02); border: 1px dashed rgba(245, 158, 11, 0.2); }
+.compliance-header { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px; }
+.text-warning { color: var(--warning); }
+.compliance-alert-box p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.5; }
+
+/* CHECKBOX INTEGRATIONS PANEL STRUCTURES */
+.status-sync-agreement-box { padding: 16px; border: 1px solid var(--border-color); background-color: var(--bg-sidebar); }
+.checkbox-control-wrapper { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.checkbox-control-wrapper input { display: none; }
+.checkbox-custom-box { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--border-color); background-color: var(--bg-dark); flex-shrink: 0; margin-top: 2px; position: relative; }
+.checkbox-control-wrapper input:checked + .checkbox-custom-box { background-color: var(--primary-blue); border-color: var(--primary-blue); }
+.checkbox-control-wrapper input:checked + .checkbox-custom-box::after { content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; font-size: 0.65rem; color: #fff; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.checkbox-label-text { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; user-select: none; }
+
+/* --- SUBMIT ACTIONS TRIGGER ASSEMBLES --- */
+.btn-auth-action-trigger {
+    width: 100%; background-color: var(--primary-blue); color: #FFFFFF;
+    border: none; padding: 14px; border-radius: 8px; font-size: 0.92rem;
+    font-weight: 600; cursor: pointer; transition: background-color 0.2s; margin-top: 10px;
+}
+.btn-auth-action-trigger:hover { background-color: var(--primary-hover); }
+
+.form-navigation-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 14px; }
+.btn-step-nav { padding: 12px 20px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; cursor: pointer; border: none; display: flex; align-items: center; gap: 8px; transition: all 0.2s; }
+.btn-step-nav.primary { background-color: var(--primary-blue); color: #fff; }
+.btn-step-nav.primary:hover { background-color: var(--primary-hover); }
+.btn-step-nav.primary.success { background-color: var(--success); }
+.btn-step-nav.primary.success:hover { background-color: #0d9488; }
+.btn-step-nav.outline { background-color: transparent; border: 1px solid var(--border-color); color: var(--text-muted); }
+.btn-step-nav.outline:hover { background-color: var(--card-dark); color: var(--text-main); }
+
+/* --- RESPONSIVE PLATFORM MEDIA BREAKPOINTS --- */
+@media (max-width: 900px) {
+    .auth-wrapper { grid-template-columns: 1fr; }
+    .auth-brand-side { display: none; }
+}
+@media (max-width: 480px) {
+    .auth-form-side { padding: 40px 16px; }
+}
+</style>
+</html>

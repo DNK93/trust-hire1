@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trust Hire - Notifications</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+     <!-- Sidebar Panel -->
+     <aside id="sidebarPanel">
+  <div class="sidebar-brand-box" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 15px 20px;">
+    
+    <!-- Flashy Premium Typographic Logo -->
+    <div class="brand-text-logo" style="font-size: 1.6rem; font-weight: 500; letter-spacing: -0.5px; font-family: 'Segoe UI', system-ui, sans-serif; display: flex; align-items: center; user-select: none;">
+        <!-- Clean, crisp white for 'Trust' -->
+        <span style="color: #FFFFFF; font-weight: 400;">Trust</span>
+        <!-- Bold, flashy neon gradient text for 'Hire' -->
+        <span style="font-weight: 800; background: linear-gradient(135deg, #22D3EE 0%, #0D9488 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 8px rgba(34, 211, 238, 0.15)); margin-left: 2px;">Hire</span>
+    </div>
+    
+    <button class="mobile-close-btn" onclick="toggleSidebar()"><i class="fa-solid fa-xmark"></i></button>
+</div>
+        <div class="sidebar-menu-scroller">
+            <a href="employeedash.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                    <span>Home</span>
+                </div>
+            </a>
+            <a href="browsejobs.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <span>Search Jobs</span>
+                </div>
+            </a>
+            <a href="applications.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <span>My Applications</span>
+                </div>
+            </a>
+            <a href="interviews.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span>Interviews</span>
+                </div>
+            </a>
+            <a href="analytics.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    <span>Profile Analytics</span>
+                </div>
+            </a>
+            <a href="resume.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span>My Resume / Bio</span>
+                </div>
+            </a>
+            <a href="notification.html" class="menu-item active">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    <span>Notifications</span>
+                </div>
+                <span class="menu-badge">3</span>
+            </a>
+            <a href="payouts.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                    <span>Earnings</span>
+                </div>
+            </a>
+            <a href="setting.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>Settings</span>
+                </div>
+            </a>
+        </div>
+        <div class="sidebar-footer">
+            <a href="logout.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    <span>Logout</span>
+                </div>
+            </a>
+        </div>
+     </aside>
+
+     <!-- Mobile Sidebar Overlay Backdrop -->
+     <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+     <main>
+        <!-- Top Navigation Control Header -->
+        <header>
+            <div class="header-left">
+                <button class="menu-hamburger-trigger" onclick="toggleSidebar()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h1>Notifications</h1>
+            </div>
+            <div class="header-controls">
+                <button class="header-icon-badge-trigger active-dot">🔔</button>
+                <button class="header-icon-badge-trigger">✉️</button>
+                <div class="user-pill-dropdown">
+                    <div class="user-avatar-frame">JD</div>
+                    <div class="user-title-block">
+                        <p class="name">John Daniel</p>
+                        <p class="role">Employee</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="app-container">
+            <div class="dashboard-bdy">
+                
+                <!-- Notification Filter Split Dashboard Layout -->
+                <div class="notification-split-layout">
+                    
+                    <!-- Left Section: Activity Stream Feed -->
+                    <div class="notification-feed-container">
+                        
+                        <!-- Categorized Filter Nav Tabs -->
+                        <div class="feed-filter-bar">
+                            <div class="tab-scroller">
+                                <button class="filter-tab active">All Alerts <span class="tab-count">3</span></button>
+                                <button class="filter-tab">Applications</button>
+                                <button class="filter-tab">Interviews</button>
+                                <button class="filter-tab">System</button>
+                            </div>
+                            <button class="btn-clear-all"><i class="fa-solid fa-check-double"></i> Mark all read</button>
+                        </div>
+
+                        <!-- Notification List Stack -->
+                        <div class="notification-stack">
+                            
+                            <!-- Alert Node: Unread Application Invite -->
+                            <div class="notification-card unread">
+                                <div class="alert-indicator-dot"></div>
+                                <div class="notification-icon-wrapper info-bg">
+                                    <i class="fa-solid fa-envelope-open-text"></i>
+                                </div>
+                                <div class="notification-main-body">
+                                    <div class="notification-meta-title">
+                                        <h4>Interview Invitation: DNK Official</h4>
+                                        <span class="timestamp-tag">10m ago</span>
+                                    </div>
+                                    <p class="notification-details">
+                                        DNK Official has invited you to complete a Technical Live Coding Panel Interview for the <strong>Senior Frontend Developer</strong> opening.
+                                    </p>
+                                    <div class="notification-action-row">
+                                        <a href="interviews.html" class="action-btn-primary">View Schedule Details</a>
+                                        <button class="action-btn-text">Mark Read</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Alert Node: Unread Resume Match -->
+                            <div class="notification-card unread">
+                                <div class="alert-indicator-dot"></div>
+                                <div class="notification-icon-wrapper success-bg">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </div>
+                                <div class="notification-main-body">
+                                    <div class="notification-meta-title">
+                                        <h4>Resume Matched via Smart Engine</h4>
+                                        <span class="timestamp-tag">2 hours ago</span>
+                                    </div>
+                                    <p class="notification-details">
+                                        Your updated resume profile matched **94%** of the marketplace criteria for an enterprise Next.js role at <strong>Retro Labs Inc</strong>.
+                                    </p>
+                                    <div class="notification-action-row">
+                                        <a href="browsejobs.html" class="action-btn-primary">View Job Post</a>
+                                        <button class="action-btn-text">Mark Read</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Alert Node: Unread Profile View -->
+                            <div class="notification-card unread">
+                                <div class="alert-indicator-dot"></div>
+                                <div class="notification-icon-wrapper warning-bg">
+                                    <i class="fa-solid fa-eye"></i>
+                                </div>
+                                <div class="notification-main-body">
+                                    <div class="notification-meta-title">
+                                        <h4>Recruiter Profile Activity</h4>
+                                        <span class="timestamp-tag">Yesterday</span>
+                                    </div>
+                                    <p class="notification-details">
+                                        A hiring manager from <strong>Tech Studio Africa</strong> viewed your professional summary bio and downloaded your verified skill tags.
+                                    </p>
+                                    <div class="notification-action-row">
+                                        <a href="analytics.html" class="action-btn-primary">See Analytics Profile</a>
+                                        <button class="action-btn-text">Mark Read</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Alert Node: Read System Alert -->
+                            <div class="notification-card">
+                                <div class="notification-icon-wrapper system-bg">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <div class="notification-main-body">
+                                    <div class="notification-meta-title">
+                                        <h4>Security Verification Sync Successful</h4>
+                                        <span class="timestamp-tag">July 04, 2026</span>
+                                    </div>
+                                    <p class="notification-details">
+                                        Your Trust Hire digital identification node and verified portfolio certificates were successfully cryptographically updated.
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Right Section: Channel Preferences Dashboard Panel -->
+                    <div class="notification-settings-panel">
+                        <div class="settings-card">
+                            <h3>Alert Preferences</h3>
+                            <p class="panel-subtitle">Configure preferred communication channels</p>
+                            
+                            <div class="preference-toggle-list">
+                                <div class="toggle-row-item">
+                                    <div class="toggle-meta-desc">
+                                        <span class="toggle-title">Email Dispatch</span>
+                                        <p>Receive job match notifications instantly via email</p>
+                                    </div>
+                                    <label class="switch-control">
+                                        <input type="checkbox" checked>
+                                        <span class="switch-slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="toggle-row-item">
+                                    <div class="toggle-meta-desc">
+                                        <span class="toggle-title">In-App Banner Badges</span>
+                                        <p>Show real-time toast popups inside workspaces</p>
+                                    </div>
+                                    <label class="switch-control">
+                                        <input type="checkbox" checked>
+                                        <span class="switch-slider"></span>
+                                    </label>
+                                </div>
+
+                                <div class="toggle-row-item">
+                                    <div class="toggle-meta-desc">
+                                        <span class="toggle-title">Interview Schedule Reminders</span>
+                                        <p>Receive sms warning alerts 24h prior to panels</p>
+                                    </div>
+                                    <label class="switch-control">
+                                        <input type="checkbox">
+                                        <span class="switch-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <button class="btn-save-settings">Save Routing Preferences</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Footer Block -->
+                <footer class="main-footer">
+                    <span>Trust Hire © 2026</span>
+                    <div class="footer-links">
+                        <a href="#">Privacy</a>
+                        <a href="#">Terms</a>
+                        <a href="#">Support</a>
+                    </div>
+                </footer>
+
+            </div>
+        </div>
+     </main>
+
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebarPanel');
+        const overlay = document.getElementById('sidebarOverlay');
+        sidebar.classList.toggle('open');
+        overlay.classList.toggle('visible');
+    }
+</script>
+
+</body>
+<style>
+/* --- BASE UTILITY GRID CONFIGURATION --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary-blue: #3B82F6;       
+    --primary-hover: #2563EB;      
+    --bg-dark: #0B1329;            
+    --bg-sidebar: #111C38;         
+    --card-dark: #17254A;          
+    --card-highlight: #1E3066;     
+    --text-main: #F8FAFC;          
+    --text-muted: #94A3B8;         
+    --success: #10B981;            
+    --warning: #F59E0B;            
+    --border-color: #243763;       
+}
+
+body {
+    background: var(--bg-dark);
+    color: var(--text-main);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* --- SIDEBAR PANEL TOKENS --- */
+aside {
+    width: 260px;
+    background: var(--bg-sidebar);
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    height: 100%;
+    overflow: hidden;
+    border-right: 1px solid var(--border-color);
+    transition: transform 0.3s ease;
+    z-employerdash: 100;
+}
+.sidebar-brand-box {
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--text-main);
+    font-size: 20px;
+    font-weight: 700;
+}
+.sidebar-brand-box svg { width: 28px; height: 28px; fill: var(--primary-blue); }
+.mobile-close-btn { display: none; background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; }
+.sidebar-menu-scroller { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+.menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+.menu-item-left { display: flex; align-items: center; gap: 12px; }
+.menu-item svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+.menu-item:hover, .menu-item.active { background-color: var(--card-highlight); color: var(--text-main); }
+.menu-item.active { font-weight: 600; box-shadow: inset 4px 0 0 var(--primary-blue); }
+.menu-badge { background-color: var(--primary-hover); color: var(--text-main); font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 10px; }
+.sidebar-footer { padding: 16px 12px; border-top: 1px solid var(--border-color); }
+
+/* --- NAVIGATION CONTROL HEADER BAR --- */
+main { flex: 1; display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+header {
+    background: var(--bg-sidebar);
+    color: var(--text-main);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+.header-left { display: flex; align-items: center; gap: 12px; }
+header h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.5px; }
+.menu-hamburger-trigger { display: none; background: none; border: none; color: var(--text-main); font-size: 20px; cursor: pointer; }
+.header-controls { display: flex; align-items: center; gap: 16px; }
+.header-icon-badge-trigger { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 16px; position: relative; }
+.header-icon-badge-trigger.active-dot::after { content: ''; position: absolute; top: -2px; right: -2px; width: 6px; height: 6px; background-color: var(--warning); border-radius: 50%; }
+.user-pill-dropdown { display: flex; align-items: center; gap: 8px; padding-left: 12px; border-left: 1px solid var(--border-color); }
+.user-avatar-frame { width: 28px; height: 28px; border-radius: 50%; background-color: var(--primary-blue); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 10px; }
+.user-title-block .name { font-size: 11px; font-weight: 600; }
+.user-title-block .role { font-size: 9px; color: var(--text-muted); }
+
+.app-container { flex: 1; overflow-y: auto; padding: 24px; }
+.dashboard-bdy { display: flex; flex-direction: column; gap: 24px; }
+
+/* --- SPLIT NOTIFICATION ENVIRONMENT LAYOUT --- */
+.notification-split-layout {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 24px;
+    align-items: start;
+}
+.notification-feed-container { display: flex; flex-direction: column; gap: 16px; }
+
+/* --- FILTER TOOLBAR TAB HEADERS --- */
+.feed-filter-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--card-dark);
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    gap: 16px;
+}
+.tab-scroller { display: flex; gap: 8px; overflow-x: auto; }
+.tab-scroller::-webkit-scrollbar { display: none; }
+.filter-tab {
+    background: none; border: none; color: var(--text-muted); font-size: 0.85rem; font-weight: 500;
+    padding: 6px 14px; cursor: pointer; border-radius: 6px; transition: all 0.2s; white-space: nowrap;
+}
+.filter-tab:hover { color: var(--text-main); background-color: rgba(255,255,255,0.02); }
+.filter-tab.active { background-color: var(--card-highlight); color: var(--text-main); font-weight: 600; }
+.tab-count { background: var(--primary-blue); color: #fff; font-size: 0.72rem; padding: 1px 6px; border-radius: 10px; margin-left: 4px; }
+.btn-clear-all { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 0.82rem; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.btn-clear-all:hover { color: var(--primary-blue); }
+
+/* --- NOTIFICATION CARD FEEDS --- */
+.notification-stack { display: flex; flex-direction: column; gap: 12px; }
+.notification-card {
+    background-color: var(--card-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    gap: 16px;
+    position: relative;
+    transition: background-color 0.2s;
+}
+.notification-card.unread { background-color: var(--card-highlight); border-color: rgba(59, 130, 246, 0.3); }
+.alert-indicator-dot { position: absolute; left: 6px; top: 26px; width: 6px; height: 6px; background-color: var(--primary-blue); border-radius: 50%; }
+
+.notification-icon-wrapper {
+    width: 40px; height: 40px; border-radius: 50%; display: flex;
+    align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+}
+.info-bg { background-color: rgba(59, 130, 246, 0.15); color: var(--primary-blue); }
+.success-bg { background-color: rgba(16, 185, 129, 0.15); color: var(--success); }
+.warning-bg { background-color: rgba(245, 158, 11, 0.15); color: var(--warning); }
+.system-bg { background-color: rgba(148, 163, 184, 0.15); color: var(--text-muted); }
+
+.notification-main-body { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.notification-meta-title { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.notification-meta-title h4 { font-size: 0.98rem; font-weight: 600; color: var(--text-main); }
+.timestamp-tag { font-size: 0.78rem; color: var(--text-muted); white-space: nowrap; }
+.notification-details { font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; }
+.notification-details strong { color: var(--text-main); font-weight: 600; }
+
+.notification-action-row { display: flex; gap: 14px; margin-top: 8px; align-items: center; }
+.action-btn-primary { font-size: 0.8rem; font-weight: 600; color: #fff; background-color: var(--primary-blue); padding: 6px 14px; border-radius: 6px; text-decoration: none; }
+.action-btn-primary:hover { background-color: var(--primary-hover); }
+.action-btn-text { background: none; border: none; color: var(--text-muted); font-size: 0.8rem; cursor: pointer; }
+.action-btn-text:hover { color: var(--text-main); }
+
+/* --- SIDE CONFIGURATION ROUTING CHANNELS PANEL --- */
+.settings-card { background-color: var(--card-dark); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.settings-card h3 { font-size: 1.05rem; font-weight: 600; color: var(--text-main); }
+.panel-subtitle { font-size: 0.8rem; color: var(--text-muted); margin-top: -10px; padding-bottom: 12px; border-bottom: 1px solid var(--border-color); }
+
+.preference-toggle-list { display: flex; flex-direction: column; gap: 16px; }
+.toggle-row-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.toggle-meta-desc { display: flex; flex-direction: column; gap: 2px; }
+.toggle-title { font-size: 0.88rem; font-weight: 600; color: var(--text-main); }
+.toggle-meta-desc p { font-size: 0.76rem; color: var(--text-muted); line-height: 1.4; }
+
+/* --- ATOMIC SWITCH UI ELEMENT --- */
+.switch-control { position: relative; display: inline-block; width: 36px; height: 20px; flex-shrink: 0; margin-top: 2px; }
+.switch-control input { opacity: 0; width: 0; height: 0; }
+.switch-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--bg-dark); border: 1px solid var(--border-color); border-radius: 20px; transition: .2s; }
+.switch-slider::before { content: ""; position: absolute; height: 12px; width: 12px; left: 3px; bottom: 3px; background-color: var(--text-muted); border-radius: 50%; transition: .2s; }
+input:checked + .switch-slider { background-color: var(--primary-blue); border-color: var(--primary-blue); }
+input:checked + .switch-slider::before { transform: translateX(16px); background-color: #FFFFFF; }
+
+.btn-save-settings { background: transparent; border: 1px solid var(--border-color); color: var(--text-main); padding: 10px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; margin-top: 8px; transition: background-color 0.2s; }
+.btn-save-settings:hover { background-color: var(--card-highlight); border-color: var(--text-muted); }
+
+/* --- STRUCTURAL INTERFACE FOOTER STRIP --- */
+.main-footer { 
+    padding: 24px 0px 10px; border-top: 1px solid var(--border-color); 
+    display: flex; justify-content: space-between; 
+    font-size: 0.85rem; color: var(--text-muted);
+}
+.footer-links { display: flex; gap: 16px; }
+.footer-links a { color: var(--text-muted); text-decoration: none; }
+.footer-links a:hover { color: var(--text-main); }
+
+.sidebar-overlay {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(3px);
+    z-employerdash: 99; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+}
+.sidebar-overlay.visible { opacity: 1; pointer-events: auto; }
+
+/* --- RESPONSIVE MEDIA QUERIES BREAKPOINTS SYSTEM --- */
+@media (max-width: 992px) {
+    .notification-split-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+    aside { position: fixed; left: 0; top: 0; transform: translateX(-100%); }
+    aside.open { transform: translateX(0); }
+    .menu-hamburger-trigger, .mobile-close-btn { display: block; }
+    .user-title-block { display: none; }
+}
+@media (max-width: 520px) {
+    .feed-filter-bar { flex-direction: column; align-items: flex-start; }
+    .btn-clear-all { align-self: flex-end; }
+    .notification-meta-title { flex-direction: column; gap: 4px; }
+    .notification-action-row { flex-wrap: wrap; }
+}
+</style>
+</html>

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trust Hire - Earnings</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+     <!-- Sidebar Panel -->
+     <aside id="sidebarPanel">
+  <div class="sidebar-brand-box" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 15px 20px;">
+    
+    <!-- Flashy Premium Typographic Logo -->
+    <div class="brand-text-logo" style="font-size: 1.6rem; font-weight: 500; letter-spacing: -0.5px; font-family: 'Segoe UI', system-ui, sans-serif; display: flex; align-items: center; user-select: none;">
+        <!-- Clean, crisp white for 'Trust' -->
+        <span style="color: #FFFFFF; font-weight: 400;">Trust</span>
+        <!-- Bold, flashy neon gradient text for 'Hire' -->
+        <span style="font-weight: 800; background: linear-gradient(135deg, #22D3EE 0%, #0D9488 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 8px rgba(34, 211, 238, 0.15)); margin-left: 2px;">Hire</span>
+    </div>
+    
+    <button class="mobile-close-btn" onclick="toggleSidebar()"><i class="fa-solid fa-xmark"></i></button>
+</div>
+        <div class="sidebar-menu-scroller">
+            <a href="employeedash.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                    <span>Home</span>
+                </div>
+            </a>
+            <a href="browsejobs.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <span>Search Jobs</span>
+                </div>
+            </a>
+            <a href="applications.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <span>My Applications</span>
+                </div>
+            </a>
+            <a href="interviews.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span>Interviews</span>
+                </div>
+            </a>
+            <a href="analytics.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    <span>Profile Analytics</span>
+                </div>
+            </a>
+            <a href="resume.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span>My Resume / Bio</span>
+                </div>
+            </a>
+            <a href="notifications.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    <span>Notifications</span>
+                </div>
+                <span class="menu-badge">3</span>
+            </a>
+            <a href="payouts.html" class="menu-item active">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                    <span>Earnings</span>
+                </div>
+            </a>
+            <a href="setting.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>Settings</span>
+                </div>
+            </a>
+        </div>
+        <div class="sidebar-footer">
+            <a href="logout.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    <span>Logout</span>
+                </div>
+            </a>
+        </div>
+     </aside>
+
+     <!-- Mobile Sidebar Overlay Backdrop -->
+     <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+     <main>
+        <!-- Top Earnings Header Panel -->
+        <header>
+            <div class="header-left">
+                <button class="menu-hamburger-trigger" onclick="toggleSidebar()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h1>Earnings</h1>
+            </div>
+            <div class="header-controls">
+                <button class="header-icon-badge-trigger">🔔</button>
+                <button class="header-icon-badge-trigger">✉️</button>
+                <div class="user-pill-dropdown">
+                    <div class="user-avatar-frame">JD</div>
+                    <div class="user-title-block">
+                        <p class="name">John Daniel</p>
+                        <p class="role">Employee</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="app-container">
+            <div class="dashboard-bdy">
+                
+                <!-- Financial Performance Pipeline Metrics Grid -->
+                <section class="stats-grid financial-strip-metrics">
+                    <div class="stat-card highlight">
+                        <span class="stat-title">Available for Payout</span>
+                        <span class="stat-value">$4,250.00</span>
+                        <button class="payout-action-btn"><i class="fa-solid fa-money-bill-transfer"></i> Request Withdrawal</button>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-title">Locked in Escrow</span>
+                        <span class="stat-value">$2,800.00</span>
+                        <span class="trend-indicator stable"><i class="fa-solid fa-lock"></i> Milestone Protected</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-title">Pending Clearance</span>
+                        <span class="stat-value">$1,150.00</span>
+                        <span class="trend-indicator upward"><i class="fa-solid fa-clock"></i> Clears in 3 days</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-title">Total Earnings (YTD)</span>
+                        <span class="stat-value">$28,940.00</span>
+                        <span class="trend-indicator upward"><i class="fa-solid fa-arrow-up"></i> +18% vs last quarter</span>
+                    </div>
+                </section>
+
+                <!-- Active Pipeline and Financial Ledgers -->
+                <div class="earnings-split-view">
+                    
+                    <!-- Left Block: Escrow Contracts & Active Milestones Progress -->
+                    <div class="earnings-main-feed">
+                        <div class="table-card-panel">
+                            <div class="panel-inner-header">
+                                <h3>Active Escrow Milestones</h3>
+                                <span class="badge-count-tag">2 Active Contracts</span>
+                            </div>
+                            
+                            <div class="milestone-rows-stack">
+                                
+                                <!-- Contract Node Item 1 -->
+                                <div class="milestone-contract-card">
+                                    <div class="contract-meta-row">
+                                        <div>
+                                            <h4>Next.js Micro-frontend Revamp</h4>
+                                            <p class="client-name">Retro Labs Inc • Fixed Scope</p>
+                                        </div>
+                                        <span class="price-pill">$2,000.00</span>
+                                    </div>
+                                    <div class="milestone-progress-bar-wrapper">
+                                        <div class="progress-labels">
+                                            <span>Milestone 2 of 3: Global State & Hooks</span>
+                                            <strong>70% Complete</strong>
+                                        </div>
+                                        <div class="progress-track">
+                                            <div class="progress-fill" style="width: 70%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="contract-footer-controls">
+                                        <span class="escrow-badge-secured"><i class="fa-solid fa-shield-halved"></i> Funds Funded in Escrow</span>
+                                        <button class="btn btn-outline btn-sm">Submit Deliverables</button>
+                                    </div>
+                                </div>
+
+                                <!-- Contract Node Item 2 -->
+                                <div class="milestone-contract-card">
+                                    <div class="contract-meta-row">
+                                        <div>
+                                            <h4>Corporate Design Tokens API Setup</h4>
+                                            <p class="client-name">DNK Official • Milestone Project</p>
+                                        </div>
+                                        <span class="price-pill">$800.00</span>
+                                    </div>
+                                    <div class="milestone-progress-bar-wrapper">
+                                        <div class="progress-labels">
+                                            <span>Milestone 1 of 1: Figma Package Parsing</span>
+                                            <strong>100% Reviewing</strong>
+                                        </div>
+                                        <div class="progress-track">
+                                            <div class="progress-fill success-bg" style="width: 100%;"></div>
+                                        </div>
+                                    </div>
+                                    <div class="contract-footer-controls">
+                                        <span class="escrow-badge-review"><i class="fa-solid fa-circle-notch fa-spin"></i> Under Client Approval</span>
+                                        <button class="btn btn-primary btn-sm" disabled>Awaiting Release</button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Block: Payment Routing Node Gateway Configurations -->
+                    <div class="earnings-side-preferences">
+                        <div class="table-card-panel">
+                            <div class="panel-inner-header">
+                                <h3>Payout Routing Accounts</h3>
+                            </div>
+                            
+                            <div class="payout-methods-stack">
+                                <div class="payout-method-item chosen">
+                                    <div class="payout-logo-text-frame">
+                                        <div class="method-icon"><i class="fa-solid fa-building-columns"></i></div>
+                                        <div>
+                                            <p class="method-title">Direct Bank Transfer (USD)</p>
+                                            <p class="method-details">Chase Bank •••• 4821</p>
+                                        </div>
+                                    </div>
+                                    <span class="active-indicator-badge">Primary</span>
+                                </div>
+
+                                <div class="payout-method-item">
+                                    <div class="payout-logo-text-frame">
+                                        <div class="method-icon"><i class="fa-brands fa-paypal"></i></div>
+                                        <div>
+                                            <p class="method-title">PayPal Account Registry</p>
+                                            <p class="method-details">j.daniel@domain.com</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="btn-add-payout-node"><i class="fa-solid fa-plus"></i> Connect Alternative Route</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Complete Historical Payout Ledger Table -->
+                <div class="table-card-panel">
+                    <div class="panel-inner-header">
+                        <h3>Transaction & Clearing Ledger</h3>
+                    </div>
+                    <div class="responsive-table-scroller">
+                        <table class="ledger-data-table">
+                            <thead>
+                                <tr>
+                                    <th>Transaction ID</th>
+                                    <th>Date</th>
+                                    <th>Source Contract</th>
+                                    <th>Payout Route</th>
+                                    <th>Gross Value</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="tx-id">TXN-90823-NL</td>
+                                    <td>July 01, 2026</td>
+                                    <td>Component Modular Optimization</td>
+                                    <td>Chase Bank Wire</td>
+                                    <td class="gross-amount">$1,500.00</td>
+                                    <td><span class="status-badge success-pill">Cleared</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="tx-id">TXN-88214-DO</td>
+                                    <td>June 18, 2026</td>
+                                    <td>Tailwind Migration Consultation</td>
+                                    <td>Chase Bank Wire</td>
+                                    <td class="gross-amount">$3,200.00</td>
+                                    <td><span class="status-badge success-pill">Cleared</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="tx-id">TXN-84102-SA</td>
+                                    <td>June 04, 2026</td>
+                                    <td>Redux State Diagnostic Review</td>
+                                    <td>PayPal Registry</td>
+                                    <td class="gross-amount">$950.00</td>
+                                    <td><span class="status-badge success-pill">Cleared</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Structural Interface Footer Strip -->
+                <footer class="main-footer">
+                    <span>Trust Hire © 2026</span>
+                    <div class="footer-links">
+                        <a href="#">Privacy</a>
+                        <a href="#">Terms</a>
+                        <a href="#">Support</a>
+                    </div>
+                </footer>
+
+            </div>
+        </div>
+     </main>
+
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebarPanel');
+        const overlay = document.getElementById('sidebarOverlay');
+        sidebar.classList.toggle('open');
+        overlay.classList.toggle('visible');
+    }
+</script>
+
+</body>
+<style>
+/* --- BASE UTILITY ARCHITECTURE LAYOUTS --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary-blue: #3B82F6;       
+    --primary-hover: #2563EB;      
+    --bg-dark: #0B1329;            
+    --bg-sidebar: #111C38;         
+    --card-dark: #17254A;          
+    --card-highlight: #1E3066;     
+    --text-main: #F8FAFC;          
+    --text-muted: #94A3B8;         
+    --success: #10B981;            
+    --warning: #F59E0B;            
+    --border-color: #243763;       
+}
+
+body {
+    background: var(--bg-dark);
+    color: var(--text-main);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* --- STRUCTURAL SIDEBAR TOKENS --- */
+aside {
+    width: 260px;
+    background: var(--bg-sidebar);
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    height: 100%;
+    overflow: hidden;
+    border-right: 1px solid var(--border-color);
+    transition: transform 0.3s ease;
+    z-employerdash: 100;
+}
+.sidebar-brand-box {
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--text-main);
+    font-size: 20px;
+    font-weight: 700;
+}
+.sidebar-brand-box svg { width: 28px; height: 28px; fill: var(--primary-blue); }
+.mobile-close-btn { display: none; background: none; border: none; color: var(--text-muted); font-size: 20px; cursor: pointer; }
+.sidebar-menu-scroller { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+.menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+.menu-item-left { display: flex; align-items: center; gap: 12px; }
+.menu-item svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+.menu-item:hover, .menu-item.active { background-color: var(--card-highlight); color: var(--text-main); }
+.menu-item.active { font-weight: 600; box-shadow: inset 4px 0 0 var(--primary-blue); }
+.menu-badge { background-color: var(--primary-hover); color: var(--text-main); font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 10px; }
+.sidebar-footer { padding: 16px 12px; border-top: 1px solid var(--border-color); }
+
+/* --- NAVIGATION HEADER COMPONENT CONTROLS --- */
+main { flex: 1; display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+header {
+    background: var(--bg-sidebar);
+    color: var(--text-main);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+.header-left { display: flex; align-items: center; gap: 12px; }
+header h1 { font-size: 22px; font-weight: 700; letter-spacing: 0.5px; }
+.menu-hamburger-trigger { display: none; background: none; border: none; color: var(--text-main); font-size: 20px; cursor: pointer; }
+.header-controls { display: flex; align-items: center; gap: 16px; }
+.header-icon-badge-trigger { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 16px; }
+.user-pill-dropdown { display: flex; align-items: center; gap: 8px; padding-left: 12px; border-left: 1px solid var(--border-color); }
+.user-avatar-frame { width: 28px; height: 28px; border-radius: 50%; background-color: var(--primary-blue); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 10px; }
+.user-title-block .name { font-size: 11px; font-weight: 600; }
+.user-title-block .role { font-size: 9px; color: var(--text-muted); }
+
+.app-container { flex: 1; overflow-y: auto; padding: 24px; }
+.dashboard-bdy { display: flex; flex-direction: column; gap: 24px; }
+
+/* --- FINANCIAL PIPELINE GRID MATRIX --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+.stat-card {
+    background: var(--card-dark);
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border: 1px solid var(--border-color);
+}
+.stat-card.highlight {
+    border-color: var(--primary-blue);
+    background-color: var(--card-highlight);
+}
+.stat-title { font-size: 0.85rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+.stat-value { font-size: 1.75rem; font-weight: 700; color: var(--text-main); }
+.trend-indicator { font-size: 0.78rem; font-weight: 600; margin-top: 4px; display: flex; align-items: center; gap: 4px; }
+.trend-indicator.upward { color: var(--success); }
+.trend-indicator.stable { color: var(--text-muted); }
+
+.payout-action-btn {
+    margin-top: 10px; background-color: var(--primary-blue); color: #fff;
+    border: none; padding: 8px 12px; border-radius: 6px; font-size: 0.8rem;
+    font-weight: 600; cursor: pointer; transition: background-color 0.2s;
+    display: flex; align-items: center; gap: 6px; width: max-content;
+}
+.payout-action-btn:hover { background-color: var(--primary-hover); }
+
+/* --- TWO COLUMN MILESTONE SPLIT LAYOUT --- */
+.earnings-split-view {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 24px;
+}
+.table-card-panel {
+    background-color: var(--card-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+}
+.panel-inner-header {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;
+}
+.panel-inner-header h3 { font-size: 1.05rem; font-weight: 600; color: var(--text-main); }
+.badge-count-tag { background-color: var(--bg-dark); border: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.78rem; font-weight: 500; padding: 4px 10px; border-radius: 20px; }
+
+/* --- ESCROW TRACK NODES FEED --- */
+.milestone-rows-stack { display: flex; flex-direction: column; gap: 16px; }
+.milestone-contract-card {
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.contract-meta-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.contract-meta-row h4 { font-size: 0.98rem; font-weight: 600; color: var(--text-main); }
+.contract-meta-row .client-name { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+.price-pill { background-color: rgba(59, 130, 246, 0.1); color: var(--primary-blue); font-size: 0.95rem; font-weight: 700; padding: 4px 12px; border-radius: 6px; border: 1px solid rgba(59, 130, 246, 0.2); }
+
+/* PROGRESS BLOCK ATOMS */
+.milestone-progress-bar-wrapper { display: flex; flex-direction: column; gap: 6px; }
+.progress-labels { display: flex; justify-content: space-between; font-size: 0.82rem; }
+.progress-labels span { color: var(--text-muted); }
+.progress-labels strong { color: var(--text-main); font-weight: 600; }
+.progress-track { height: 6px; background-color: var(--card-dark); border-radius: 10px; overflow: hidden; }
+.progress-fill { height: 100%; background-color: var(--primary-blue); border-radius: 10px; }
+.progress-fill.success-bg { background-color: var(--success); }
+
+.contract-footer-controls { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.escrow-badge-secured { font-size: 0.78rem; color: var(--success); font-weight: 500; display: flex; align-items: center; gap: 6px; }
+.escrow-badge-review { font-size: 0.78rem; color: var(--warning); font-weight: 500; display: flex; align-items: center; gap: 6px; }
+
+/* --- PAYOUT CHANNELS ROUTING PACKS --- */
+.payout-methods-stack { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+.payout-method-item {
+    background-color: var(--bg-dark); border: 1px solid var(--border-color);
+    padding: 14px; border-radius: 8px; display: flex; justify-content: space-between;
+    align-items: center; gap: 16px;
+}
+.payout-method-item.chosen { border-color: var(--primary-blue); background-color: rgba(59, 130, 246, 0.02); }
+.payout-logo-text-frame { display: flex; align-items: center; gap: 12px; }
+.method-icon { width: 36px; height: 36px; background-color: var(--card-dark); border-radius: 6px; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 1.1rem; }
+.payout-method-item.chosen .method-icon { color: var(--primary-blue); }
+.method-title { font-size: 0.85rem; font-weight: 600; color: var(--text-main); }
+.method-details { font-size: 0.75rem; color: var(--text-muted); margin-top: 1px; }
+.active-indicator-badge { background-color: var(--success); color: #fff; font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+
+.btn-add-payout-node {
+    width: 100%; background-color: transparent; border: 1px dashed var(--border-color);
+    color: var(--text-muted); padding: 12px; border-radius: 8px; font-size: 0.85rem;
+    font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.2s;
+}
+.btn-add-payout-node:hover { border-color: var(--text-muted); color: var(--text-main); background-color: var(--bg-dark); }
+
+/* --- CORE DATA TABLE SYSTEM FOR LEDGERS --- */
+.responsive-table-scroller { width: 100%; overflow-x: auto; }
+.ledger-data-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.88rem; }
+.ledger-data-table th { color: var(--text-muted); font-weight: 600; padding: 12px 16px; border-bottom: 1px solid var(--border-color); background-color: rgba(0,0,0,0.1); }
+.ledger-data-table td { padding: 14px 16px; border-bottom: 1px solid var(--border-color); color: var(--text-muted); }
+.ledger-data-table tbody tr:hover { background-color: rgba(255,255,255,0.01); }
+.tx-id { font-family: monospace; font-size: 0.85rem; color: var(--primary-blue); font-weight: 600; }
+.ledger-data-table td.gross-amount { color: var(--text-main); font-weight: 600; }
+
+.status-badge { font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 20px; display: inline-block; }
+.success-pill { background-color: rgba(16, 185, 129, 0.15); color: var(--success); }
+
+/* BUTTON COMPONENT REUSABLES */
+.btn { padding: 8px 14px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 6px; transition: background-color 0.2s; }
+.btn-primary { background-color: var(--primary-blue); color: #fff; }
+.btn-primary:hover { background-color: var(--primary-hover); }
+.btn-outline { background-color: transparent; border: 1px solid var(--border-color); color: var(--text-main); }
+.btn-outline:hover { background-color: var(--bg-dark); }
+.btn-sm { padding: 6px 12px; font-size: 0.78rem; }
+
+/* --- SYSTEM INTERFACE FOOTER STRIP --- */
+.main-footer { 
+    padding: 24px 0px 10px; border-top: 1px solid var(--border-color); 
+    display: flex; justify-content: space-between; 
+    font-size: 0.85rem; color: var(--text-muted);
+}
+.footer-links { display: flex; gap: 16px; }
+.footer-links a { color: var(--text-muted); text-decoration: none; }
+.footer-links a:hover { color: var(--text-main); }
+
+.sidebar-overlay {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(3px);
+    z-employerdash: 99; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+}
+.sidebar-overlay.visible { opacity: 1; pointer-events: auto; }
+
+/* --- RESPONSIVE MEDIA BREAKPOINTS SYSTEM --- */
+@media (max-width: 1200px) {
+    .financial-strip-metrics { grid-template-columns: repeat(2, 1fr); }
+    .earnings-split-view { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+    aside { position: fixed; left: 0; top: 0; transform: translateX(-100%); }
+    aside.open { transform: translateX(0); }
+    .menu-hamburger-trigger, .mobile-close-btn { display: block; }
+    .user-title-block { display: none; }
+}
+@media (max-width: 520px) {
+    .financial-strip-metrics { grid-template-columns: 1fr; }
+    .contract-meta-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .price-pill { align-self: flex-start; }
+    .contract-footer-controls { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .contract-footer-controls button { width: 100%; }
+}
+</style>
+</html>

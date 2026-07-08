@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trust Hire - Employee Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+     <!-- Sidebar Panel -->
+     <aside id="sidebarPanel">
+  <div class="sidebar-brand-box" style="display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 15px 20px;">
+    
+    <!-- Flashy Premium Typographic Logo -->
+    <div class="brand-text-logo" style="font-size: 1.6rem; font-weight: 500; letter-spacing: -0.5px; font-family: 'Segoe UI', system-ui, sans-serif; display: flex; align-items: center; user-select: none;">
+        <!-- Clean, crisp white for 'Trust' -->
+        <span style="color: #FFFFFF; font-weight: 400;">Trust</span>
+        <!-- Bold, flashy neon gradient text for 'Hire' -->
+        <span style="font-weight: 800; background: linear-gradient(135deg, #22D3EE 0%, #0D9488 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 8px rgba(34, 211, 238, 0.15)); margin-left: 2px;">Hire</span>
+    </div>
+    
+    <button class="mobile-close-btn" onclick="toggleSidebar()"><i class="fa-solid fa-xmark"></i></button>
+</div>
+        <div class="sidebar-menu-scroller">
+            <a href="employeedash.html" class="menu-item active">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                    <span>Home</span>
+                </div>
+            </a>
+            <a href="browsejobs.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <span>Search Jobs</span>
+                </div>
+            </a>
+            <a href="applications.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <span>My Applications</span>
+                </div>
+            </a>
+
+            <a href="interviews.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    <span>Interviews</span>
+                </div>
+            </a>
+            
+            <a href="analytics.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    <span>Profile Analytics</span>
+                </div>
+            </a>
+            <a href="resume.html" class="menu-item ">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <span>My Resume / Bio</span>
+                </div>
+            </a>
+            
+            <a href="notifications.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    <span>Notifications</span>
+                </div>
+                <span class="menu-badge">3</span>
+            </a>
+            <a href="payouts.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                    <span>Earnings</span>
+                </div>
+            </a>
+            <a href="setting.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>Settings</span>
+                </div>
+            </a>
+        </div>
+        <div class="sidebar-footer">
+            <a href="logout.html" class="menu-item">
+                <div class="menu-item-left">
+                    <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    <span>Logout</span>
+                </div>
+            </a>
+        </div>
+     </aside>
+
+     <!-- Mobile Sidebar Overlay Dark Background -->
+     <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+     <main>
+        <!-- Top Application Navigation Header Strip -->
+        <header>
+            <div class="header-left">
+                <!-- Three-line Hamburger Button (visible on mobile only) -->
+                <button class="menu-hamburger-trigger" onclick="toggleSidebar()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h1>Welcome to Trust Hire</h1>
+            </div>
+            <div class="header-controls">
+                <button class="header-icon-badge-trigger">🔔</button>
+                <button class="header-icon-badge-trigger">✉️</button>
+                <div class="user-pill-dropdown">
+                    <div class="user-avatar-frame">JD</div>
+                    <div class="user-title-block">
+                        <p class="name">John Daniel</p>
+                        <p class="role">Employee</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="app-container">
+            <div class="dashboard-bdy">
+                
+                <section class="hero-banner">
+                    <div class="hero-text">
+                        <h1>👋 Welcome Back, John</h1>
+                        <p>Land your next role faster with AI-powered job matching designed to optimize your career profile.</p>
+                        <div class="hero-actions">
+                            <button class="btn btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Search Jobs</button>
+                        </div>
+                    </div>
+                    <div class="hero-insight">
+                        <h3><i class="fa-solid fa-robot"></i> Today's Career Insight</h3>
+                        <ul>
+                            <li><i class="fa-solid fa-circle-check text-success"></i> <strong>14</strong> recommended jobs found</li>
+                            <li><i class="fa-solid fa-calendar text-warning"></i> <strong>2</strong> interviews scheduled today</li>
+                            <li><i class="fa-solid fa-envelope text-blue"></i> <strong>8</strong> employer profile views</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-title">Applications</span>
+                        <span class="stat-value">48</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-title">Saved Jobs</span>
+                        <span class="stat-value">12</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-title">Interviews</span>
+                        <span class="stat-value">3</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-title">Offers</span>
+                        <span class="stat-value">2</span>
+                    </div>
+                    <div class="stat-card highlight">
+                        <span class="stat-title">Your Trust Score</span>
+                        <span class="stat-value">96%</span>
+                    </div>
+                </section>
+
+                <section class="dashboard-section">
+                    <div class="section-header">
+                        <h2><i class="fa-solid fa-wand-magic-sparkles"></i> Recommended Jobs For You</h2>
+                        <a href="#" class="see-all">View All</a>
+                    </div>
+                    
+                    <div class="candidate-card">
+                        <div class="candidate-info">
+                            <div class="candidate-avatar">DNK</div>
+                            <div>
+                                <div class="candidate-name-row">
+                                    <h3>Senior Frontend Developer</h3>
+                                    <span class="trust-badge"><i class="fa-solid fa-shield-check"></i> Match: 98%</span>
+                                </div>
+                                <p class="candidate-role">DNK Official • Lagos (Hybrid)</p>
+                                <div class="skills-tags">
+                                    <span>React</span><span>TypeScript</span><span>Tailwind CSS</span><span>Next.js</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="candidate-actions">
+                            <button class="btn btn-outline">View Details</button>
+                            <div class="action-icons-row">
+                                <button class="btn btn-icon"><i class="fa-solid fa-star"></i></button>
+                                <button class="btn btn-icon"><i class="fa-solid fa-comment text-blue"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="candidate-card">
+                        <div class="candidate-info">
+                            <div class="candidate-avatar accent">TS</div>
+                            <div>
+                                <div class="candidate-name-row">
+                                    <h3>UI/UX Product Designer</h3>
+                                    <span class="trust-badge"><i class="fa-solid fa-shield-check"></i> Match: 92%</span>
+                                </div>
+                                <p class="candidate-role">Tech Studio • Abuja (Remote)</p>
+                                <div class="skills-tags">
+                                    <span>Figma</span><span>Prototyping</span><span>Design Systems</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="candidate-actions">
+                            <button class="btn btn-outline">View Details</button>
+                            <div class="action-icons-row">
+                                <button class="btn btn-icon"><i class="fa-solid fa-star"></i></button>
+                                <button class="btn btn-icon"><i class="fa-solid fa-comment text-blue"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="split-grid">
+                    <div class="card-panel">
+                        <h3>Recent Activity</h3>
+                        <ul class="activity-list">
+                            <li><i class="fa-solid fa-circle-check text-success"></i> Saved Job Opening: Tech Studio Designer</li>
+                            <li><i class="fa-solid fa-circle-check text-success"></i> Interview Scheduled with DNK Official</li>
+                            <li><i class="fa-solid fa-wand-magic-sparkles text-blue"></i> AI Matched your Profile to 5 New Openings</li>
+                            <li><i class="fa-solid fa-pen-to-square text-warning"></i> Professional Resume Bio Updated</li>
+                        </ul>
+                    </div>
+
+                    <div class="card-panel">
+                        <h3>Upcoming Interviews</h3>
+                        <ul class="interview-list">
+                            <li>
+                                <div class="time">10:00 AM</div>
+                                <div class="details">
+                                    <strong>DNK Official</strong>
+                                    <span>Technical Frontend Call</span>
+                                </div>
+                                <button class="btn btn-sm btn-primary">Join</button>
+                            </li>
+                            <li>
+                                <div class="time">03:00 PM</div>
+                                <div class="details">
+                                    <strong>Tech Studio</strong>
+                                    <span>Portfolio Presentation</span>
+                                </div>
+                                <button class="btn btn-sm btn-primary">Join</button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <section class="dashboard-section">
+                    <h2>Quick Actions</h2>
+                    <div class="quick-actions-grid">
+                        <div class="action-item"><i class="fa-solid fa-magnifying-glass"></i> Browse New Jobs</div>
+                        <div class="action-item"><i class="fa-solid fa-star"></i> Track Applications</div>
+                        <div class="action-item"><i class="fa-solid fa-chart-line"></i> Profile Views Stat</div>
+                        <div class="action-item"><i class="fa-solid fa-building"></i> Update Resume / Bio</div>
+                    </div>
+                </section>
+
+                <section class="dashboard-section">
+                    <h2>Profile Performance & Profile Views</h2>
+                    <div class="chart-placeholder">
+                        <i class="fa-solid fa-chart-area fa-3x"></i>
+                        <p style="text-align: center; padding: 0 10px;">Monthly Profile Impressions Chart (Interactive Module)</p>
+                    </div>
+                </section>
+
+                <footer class="main-footer">
+                    <span>Trust Hire © 2026</span>
+                    <div class="footer-links">
+                        <a href="#">Privacy</a>
+                        <a href="#">Terms</a>
+                        <a href="#">Support</a>
+                    </div>
+                </footer>
+            </div>
+        </div>
+     </main>
+
+<!-- JavaScript Engine to control Sidebar Open/Close toggles dynamically on mobile -->
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('sidebarPanel');
+        const overlay = document.getElementById('sidebarOverlay');
+        sidebar.classList.toggle('open');
+        overlay.classList.toggle('visible');
+    }
+</script>
+
+</body> 
+<style>
+    /* --- RESET & VARIABLES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary-blue: #3B82F6;       
+    --primary-hover: #2563EB;      
+    --bg-dark: #0B1329;            
+    --bg-sidebar: #111C38;         
+    --card-dark: #17254A;          
+    --card-highlight: #1E3066;     
+    --text-main: #F8FAFC;          
+    --text-muted: #94A3B8;         
+    --success: #10B981;            
+    --warning: #F59E0B;            
+    --border-color: #243763;       
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-main);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* --- SIDEBAR STYLE --- */
+aside {
+    width: 260px;
+    background: var(--bg-sidebar);
+    color: var(--text-muted);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    height: 100%;
+    overflow: hidden;
+    border-right: 1px solid var(--border-color);
+    transition: transform 0.3s ease;
+    z-employerdash: 100;
+}
+.sidebar-brand-box {
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--text-main);
+    font-size: 20px;
+    font-weight: 700;
+}
+.sidebar-brand-box div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.sidebar-brand-box svg {
+    width: 28px;
+    height: 28px;
+    fill: var(--primary-blue);
+}
+.mobile-close-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 20px;
+    cursor: pointer;
+}
+.sidebar-menu-scroller {
+    flex: 1;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: hidden;
+}
+.menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+.menu-item-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.menu-item svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+}
+.menu-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--text-main);
+}
+.menu-item.active {
+    background-color: var(--card-highlight);
+    color: var(--text-main);
+    font-weight: 600;
+    box-shadow: inset 4px 0 0 var(--primary-blue);
+}
+.menu-badge {
+    background-color: var(--primary-hover);
+    color: var(--text-main);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+.sidebar-footer {
+    padding: 16px 12px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* --- MAIN WORKSPACE --- */
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+.app-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+}
+.dashboard-bdy {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+header {
+    background: var(--bg-sidebar);
+    color: var(--text-main);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+header h1 {
+    font-size: 30px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #e1dadac2;
+}
+.menu-hamburger-trigger {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-main);
+    font-size: 20px;
+    cursor: pointer;
+}
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.header-icon-badge-trigger {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 16px;
+}
+.user-pill-dropdown {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-left: 12px;
+    border-left: 1px solid var(--border-color);
+}
+.user-avatar-frame {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--primary-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 10px;
+    color: var(--text-main);
+}
+.user-title-block {
+    text-align: left;
+    line-height: 1.1;
+}
+.user-title-block .name {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-main);
+}
+.user-title-block .role {
+    font-size: 9px;
+    color: var(--text-muted);
+}
+
+/* --- HERO BANNER --- */
+.hero-banner {
+    background: linear-gradient(135deg, var(--bg-sidebar) 0%, var(--card-dark) 100%);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    color: var(--text-main);
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 32px;
+    align-items: center;
+}
+.hero-text h1 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+.hero-text p {
+    color: var(--text-muted);
+    margin-bottom: 24px;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+.hero-actions {
+    display: flex;
+    gap: 12px;
+}
+.hero-insight {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+    backdrop-filter: blur(4px);
+}
+.hero-insight h3 {
+    margin-bottom: 16px;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.hero-insight ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.hero-insight li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+.hero-insight strong {
+    color: var(--text-main);
+}
+
+/* --- STATS GRID --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+.stat-card {
+    background: var(--card-dark);
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border: 1px solid var(--border-color);
+}
+.stat-card.highlight {
+    border-color: var(--primary-blue);
+    background-color: var(--card-highlight);
+}
+.stat-title {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+/* --- SECTIONS & HEADERS --- */
+.dashboard-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.section-header h2, .dashboard-section h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+.see-all {
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+.see-all:hover {
+    color: var(--primary-hover);
+}
+
+/* --- CANDIDATE CARDS --- */
+.candidate-card {
+    background-color: var(--card-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.candidate-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-blue);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+.candidate-info {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+.candidate-avatar {
+    width: 56px;
+    height: 56px;
+    background-color: var(--card-highlight);
+    color: var(--primary-blue);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+    border: 1px solid var(--border-color);
+    flex-shrink: 0;
+}
+.candidate-avatar.accent {
+    background-color: rgba(245, 158, 11, 0.1);
+    color: var(--warning);
+}
+.candidate-name-row h3 {
+    color: var(--text-main);
+    font-size: 1.1rem;
+}
+.candidate-name-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+.candidate-role {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+.trust-badge {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: var(--success);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.skills-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.skills-tags span {
+    background-color: var(--bg-sidebar);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 500;
+    border: 1px solid var(--border-color);
+}
+.candidate-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+.action-icons-row {
+    display: flex;
+    gap: 6px;
+}
+
+/* --- SPLIT GRID --- */
+.split-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+.card-panel {
+    background-color: var(--card-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px;
+}
+.card-panel h3 {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 12px;
+    color: var(--text-main);
+}
+.activity-list, .interview-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.activity-list li {
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-muted);
+}
+.interview-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--bg-sidebar);
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    gap: 10px;
+}
+.interview-list .time {
+    font-weight: 700;
+    color: var(--primary-blue);
+    font-size: 0.9rem;
+}
+.interview-list .details {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    margin-left: 10px;
+}
+.interview-list .details strong {
+    color: var(--text-main);
+}
+.interview-list .details span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* --- QUICK ACTIONS GRID --- */
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+.action-item {
+    background-color: var(--card-dark);
+    border: 1px solid var(--border-color);
+    padding: 16px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    color: var(--text-main);
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.action-item:hover {
+    background-color: var(--card-highlight);
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+}
+
+/* --- CHART PLACEHOLDER --- */
+.chart-placeholder {
+    background-color: var(--card-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-muted);
+}
+
+/* --- BUTTON SYSTEM --- */
+.btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s, transform 0.1s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.btn:active {
+    transform: scale(0.98);
+}
+.btn-primary { 
+    background-color: var(--primary-blue); 
+    color: #FFFFFF; 
+}
+.btn-primary:hover { 
+    background-color: var(--primary-hover); 
+}
+.btn-outline { 
+    background-color: transparent; 
+    border: 1px solid var(--border-color); 
+    color: var(--text-main); 
+}
+.btn-outline:hover { 
+    background-color: var(--bg-sidebar); 
+    border-color: var(--text-muted);
+}
+.btn-sm { 
+    padding: 6px 14px; 
+    font-size: 0.8rem; 
+}
+.btn-icon {
+    background: var(--bg-sidebar);
+    border: 1px solid var(--border-color);
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+.btn-icon:hover {
+    border-color: var(--text-muted);
+    color: var(--text-main);
+}
+
+/* --- GLOBAL HELPERS --- */
+.text-success { color: var(--success) !important; }
+.text-warning { color: var(--warning) !important; }
+.text-blue { color: var(--primary-blue) !important; }
+
+/* --- FOOTER --- */
+.main-footer { 
+    padding: 24px 0px; 
+    border-top: 1px solid var(--border-color); 
+    display: flex; 
+    justify-content: space-between; 
+    font-size: 0.85rem; 
+    color: var(--text-muted); 
+    background-color: transparent; 
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.footer-links { display: flex; gap: 16px; }
+.footer-links a { color: var(--text-muted); text-decoration: none; }
+.footer-links a:hover { color: var(--text-main); }
+
+/* --- OVERLAY BACKDROP --- */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+    z-employerdash: 99;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+.sidebar-overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* --- RESPONSIVE MEDIA QUERIES (BREAKPOINTS) --- */
+@media (max-width: 1200px) {
+    .hero-banner { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 900px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .quick-actions-grid { grid-template-columns: repeat(2, 1fr); }
+    .split-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+    aside {
+        position: fixed;
+        left: 0;
+        top: 0;
+        transform: translateX(-100%);
+    }
+    aside.open {
+        transform: translateX(0);
+    }
+    .menu-hamburger-trigger, .mobile-close-btn {
+        display: block; 
+    }
+    .stats-grid {
+        grid-template-columns: 1fr; 
+    }
+    .candidate-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .candidate-actions {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid var(--border-color);
+        padding-top: 12px;
+        margin-top: 4px;
+    }
+    .user-title-block {
+        display: none; 
+    }
+}
+
+@media (max-width: 480px) {
+    .quick-actions-grid { grid-template-columns: 1fr; }
+    .app-container { padding: 16px; }
+    .hero-banner { padding: 20px; }
+    .hero-text h1 { font-size: 1.5rem; }
+    .interview-list li { flex-direction: column; align-items: flex-start; }
+    .interview-list .details { margin-left: 0; margin-right: 6px; }
+    .interview-list .btn { width: 100%; text-align: center; }
+}
+</style>
+</html>

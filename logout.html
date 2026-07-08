@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirm Sign Out</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="logout-container">
+        <div class="logout-card">
+            <div class="icon-box">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            </div>
+
+            <h2>Are you sure you want to log out?</h2>
+            <p>You will need to re-authenticate to access your active workspace dashboard and contracts.</p>
+            
+            <div class="action-buttons">
+                <!-- Confirm Action -->
+                <button type="button" class="btn btn-danger" onclick="executeSecureLogout()">
+                    Yes, Log Me Out
+                </button>
+                
+                <!-- Cancel Action -->
+                <button type="button" class="btn btn-outline" onclick="goBackToDashboard()">
+                    No, Go Back
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Check if the current user session belongs to an Employee or Employer
+        // We look for a saved role key or assume employee by default if empty
+        const userRole = localStorage.getItem('userRole') || 'EMPLOYEE'; 
+
+        function executeSecureLogout() {
+            // 1. Wipe out credentials and session tracks safely
+            localStorage.clear();
+            sessionStorage.clear();
+
+            // 2. Redirect conditionally based on who they were
+            if (userRole === 'EMPLOYER') {
+                window.location.href = 'employer-auth.html';
+            } else {
+                window.location.href = 'auth.html';
+            }
+        }
+
+        function goBackToDashboard() {
+            // If they change their mind, kick them back to their active working portal
+            if (userRole === 'EMPLOYER') {
+                window.location.href = 'employer-dashboard.html';
+            } else {
+                window.location.href = 'employerdash.html'; // Or employee-dashboard.html
+            }
+        }
+    </script>
+
+</body>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        background-color: #0B1329; /* Deep dark blue theme matching your pages */
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .logout-container {
+        width: 100%;
+        max-width: 440px;
+    }
+
+    .logout-card {
+        background-color: #17254A; /* Card background matching auth themes */
+        border: 1px solid #243763;
+        border-radius: 12px;
+        padding: 40px 30px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .icon-box {
+        font-size: 3rem;
+        color: #F59E0B; /* Warning yellow color asset */
+        background-color: rgba(245, 158, 11, 0.1);
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 24px auto;
+    }
+
+    h2 {
+        color: #F8FAFC;
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    p {
+        color: #94A3B8;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin-bottom: 30px;
+    }
+
+    .action-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 14px;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: none;
+    }
+
+    .btn-danger {
+        background-color: #EF4444; /* Alert Red */
+        color: #FFFFFF;
+    }
+
+    .btn-danger:hover {
+        background-color: #DC2626;
+    }
+
+    .btn-outline {
+        background-color: transparent;
+        border: 1px solid #243763;
+        color: #94A3B8;
+    }
+
+    .btn-outline:hover {
+        background-color: #1E3066;
+        color: #F8FAFC;
+        border-color: #3B82F6;
+    }
+</style>
+</html>

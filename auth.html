@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trust Hire - Access Gateway</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="auth-wrapper">
+        <div class="auth-brand-side">
+            <div class="brand-header">
+                <svg viewBox="0 0 24 24" class="brand-logo">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                <span>Trust Hire</span>
+            </div>
+            <div class="brand-marketing-copy">
+                <h2>Verified Talents.<br>Secured Escrow Payments.</h2>
+                <p>Connecting elite salary professionals and skilled task teams with trusted employers globally under cryptographic identity verification protocols.</p>
+            </div>
+            <div class="brand-footer-meta">
+                <span>Trust Hire Node System v2.6.0 © 2026</span>
+            </div>
+        </div>
+
+        <div class="auth-form-side">
+            
+            <div class="auth-action-toggle-tabs">
+                <button class="auth-tab-btn active" id="tabLogin" onclick="switchAuthMode('LOGIN')">Account Sign In</button>
+                <button class="auth-tab-btn" id="tabSignup" onclick="switchAuthMode('SIGNUP')">Talent Registration</button>
+            </div>
+
+            <div class="auth-card-panel active" id="loginFormContainer">
+                <div class="card-intro-block">
+                    <h3>Welcome Back</h3>
+                    <p>Enter secure terminal keys to sync dashboard workspace</p>
+                </div>
+
+                <form class="auth-form" onsubmit="event.preventDefault(); window.location.href='employeedash.html';">
+                    <div class="form-field-node">
+                        <label>Security Access Email</label>
+                        <div class="input-icon-group">
+                            <i class="fa-solid fa-envelope"></i>
+                            <input type="email" placeholder="name@domain.com" required class="auth-input-element">
+                        </div>
+                    </div>
+
+                    <div class="form-field-node">
+                        <div class="field-label-row">
+                            <label>Passphrase Key</label>
+                            <a href="#" class="form-context-link">Forgot Key?</a>
+                        </div>
+                        <div class="input-icon-group">
+                            <i class="fa-solid fa-lock"></i>
+                            <input type="password" placeholder="••••••••••••••••" required class="auth-input-element">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-auth-action-trigger">Authenticate Account</button>
+                </form>
+            </div>
+
+            <div class="auth-card-panel" id="signupFormContainer">
+                
+                <div class="progression-indicator-strip">
+                    <div class="step-dot active" id="dot1"><span>1</span><p>Auth</p></div>
+                    <div class="step-connector" id="line1"></div>
+                    <div class="step-dot" id="dot2"><span>2</span><p>Archetype</p></div>
+                    <div class="step-connector" id="line2"></div>
+                    <div class="step-dot" id="dot3"><span>3</span><p>Context</p></div>
+                </div>
+
+                <form class="auth-form" id="multiStepForm" onsubmit="event.preventDefault();">
+                    
+                    <div class="form-step-segment active" id="stepSegment1">
+                        <div class="card-intro-block">
+                            <h3>Create Account Node</h3>
+                            <p>Initialize baseline credential nodes within the directory</p>
+                        </div>
+
+                        <div class="form-field-node">
+                            <label>Full Legal Name</label>
+                            <div class="input-icon-group">
+                                <i class="fa-solid fa-user"></i>
+                                <input type="text" id="regName" placeholder="John Daniel" class="auth-input-element">
+                            </div>
+                        </div>
+
+                        <div class="form-field-node">
+                            <label>Primary Routing Email</label>
+                            <div class="input-icon-group">
+                                <i class="fa-solid fa-envelope"></i>
+                                <input type="email" id="regEmail" placeholder="j.daniel@domain.com" class="auth-input-element">
+                            </div>
+                        </div>
+
+                        <div class="form-field-node">
+                            <label>Secure Master Passphrase</label>
+                            <div class="input-icon-group">
+                                <i class="fa-solid fa-lock"></i>
+                                <input type="password" id="regPassword" placeholder="Minimum 8 characters" class="auth-input-element">
+                            </div>
+                        </div>
+
+                        <div class="form-navigation-row">
+                            <div></div> <button type="button" class="btn-step-nav primary" onclick="moveStep(1, 2)">Proceed Next <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="form-step-segment" id="stepSegment2">
+                        <div class="card-intro-block">
+                            <h3>Choose Engagement Setup</h3>
+                            <p>Select your deployment operational model to set up billing systems</p>
+                        </div>
+
+                        <div class="archetype-cards-selector">
+                            <label class="archetype-label-option">
+                                <input type="radio" name="engagementArchetype" value="SALARY" checked onchange="toggleArchetypeContext()">
+                                <div class="archetype-custom-card">
+                                    <div class="arch-icon"><i class="fa-solid fa-briefcase"></i></div>
+                                    <div class="arch-meta">
+                                        <span class="arch-title">Salary / Structural Earner</span>
+                                        <p>Seeking monthly recurring retainers, full-time/part-time remote roles, or structured milestone project sequences.</p>
+                                        <span class="fee-badge">One-Time Milestone Match Fee</span>
+                                    </div>
+                                </div>
+                            </label>
+
+                            <label class="archetype-label-option">
+                                <input type="radio" name="engagementArchetype" value="ONEOFF" onchange="toggleArchetypeContext()">
+                                <div class="archetype-custom-card">
+                                    <div class="arch-icon"><i class="fa-solid fa-bolt"></i></div>
+                                    <div class="arch-meta">
+                                        <span class="arch-title">One-Off Tasker / Artisan</span>
+                                        <p>Seeking dynamic daily calls, prompt field services, or physical trade assignments (e.g., Plumber, Electrician).</p>
+                                        <span class="fee-badge">Monthly Access Pipeline Model</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="form-navigation-row">
+                            <button type="button" class="btn-step-nav outline" onclick="moveStep(2, 1)"><i class="fa-solid fa-arrow-left"></i> Backward</button>
+                            <button type="button" class="btn-step-nav primary" onclick="moveStep(2, 3)">Proceed Next <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="form-step-segment" id="stepSegment3">
+                        
+                        <div id="conditionalSalaryBlock" class="conditional-context-block active">
+                            <div class="card-intro-block">
+                                <h3>Professional Specialty Mapping</h3>
+                                <p>Refine search visibility mappings for corporate recruitment teams</p>
+                            </div>
+                            <div class="form-field-node">
+                                <label>Domain Classification Title</label>
+                                <input type="text" placeholder="e.g., Senior Frontend Engineer" class="auth-input-element">
+                            </div>
+                            <div class="form-field-node">
+                                <label>Industry Experience Metrics</label>
+                                <select class="auth-input-element select-menu">
+                                    <option>Junior Associate Tier (0-2 Years)</option>
+                                    <option selected>Mid-Tier Professional (2-5 Years)</option>
+                                    <option>Senior Executive Fleet (5+ Years)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="conditionalOneOffBlock" class="conditional-context-block">
+                            <div class="card-intro-block">
+                                <h3>Artisan Fleet Configuration</h3>
+                                <p>Set workforce capacities and fields for swift daily deployment routing</p>
+                            </div>
+                            <div class="form-field-node">
+                                <label>Core Manual / Technical Trade</label>
+                                <select class="auth-input-element select-menu">
+                                    <option value="">Choose your trade...</option>
+                                    <option>Electrical System Infrastructure</option>
+                                    <option>Plumbing & Fluid Hydraulics</option>
+                                    <option>HVAC Thermal Control Solutions</option>
+                                    <option>General Carpentry & Handyman Services</option>
+                                </select>
+                            </div>
+
+                            <div class="form-field-node">
+                                <label>Operational Workforce Unit Mode</label>
+                                <div class="capacity-radio-inline-group">
+                                    <label class="capacity-radio-pill">
+                                        <input type="radio" name="workforceCapacity" value="SOLO" checked onchange="toggleTeamSizeCounter()">
+                                        <span><i class="fa-solid fa-user"></i> Solo Operative</span>
+                                    </label>
+                                    <label class="capacity-radio-pill">
+                                        <input type="radio" name="workforceCapacity" value="TEAM" onchange="toggleTeamSizeCounter()">
+                                        <span><i class="fa-solid fa-users"></i> Deploy with Team</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-field-node structural-hide" id="teamSizeCounterField">
+                                <label class="alert-highlight-label">Active Team Unit Workforce Capacity Size</label>
+                                <div class="numeric-stepper-wrapper">
+                                    <p class="stepper-description">Specify total personnel deployed on project sites:</p>
+                                    <div class="stepper-controls">
+                                        <button type="button" class="stepper-btn" onclick="adjustCount(-1)">-</button>
+                                        <input type="number" id="teamPersonnelCount" value="2" min="2" max="50" readonly class="stepper-count-input">
+                                        <button type="button" class="stepper-btn" onclick="adjustCount(1)">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="table-card-panel status-sync-agreement-box">
+                            <label class="checkbox-control-wrapper">
+                                <input type="checkbox" checked required>
+                                <span class="checkbox-custom-box"></span>
+                                <span class="checkbox-label-text">Verify identity profile and sync verification node immediately inside active directories</span>
+                            </label>
+                        </div>
+
+                        <div class="form-navigation-row">
+                            <button type="button" class="btn-step-nav outline" onclick="moveStep(3, 2)"><i class="fa-solid fa-arrow-left"></i> Backward</button>
+                            <button type="button" class="btn-step-nav primary success" onclick="window.location.href='employeedash.html';">Finalize & Connect Terminal <i class="fa-solid fa-circle-check"></i></button>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+<script>
+    // System Auth Form Panel Navigation Matrix Routing
+    function switchAuthMode(targetMode) {
+        const tabLogin = document.getElementById('tabLogin');
+        const tabSignup = document.getElementById('tabSignup');
+        const loginContainer = document.getElementById('loginFormContainer');
+        const signupContainer = document.getElementById('signupFormContainer');
+
+        if (targetMode === 'LOGIN') {
+            tabLogin.classList.add('active');
+            tabSignup.classList.remove('active');
+            loginContainer.classList.add('active');
+            signupContainer.classList.remove('active');
+        } else {
+            tabSignup.classList.add('active');
+            tabLogin.classList.remove('active');
+            signupContainer.classList.add('active');
+            loginContainer.classList.remove('active');
+        }
+    }
+
+    // Wizard Progression Node Multi-Step Engine Switches
+    function moveStep(currentStep, targetStep) {
+        // Validation Guard Rail checks before passing steps
+        if (targetStep > currentStep) {
+            if (currentStep === 1) {
+                const name = document.getElementById('regName').value.trim();
+                const email = document.getElementById('regEmail').value.trim();
+                const pass = document.getElementById('regPassword').value;
+                if (!name || !email || !pass) {
+                    alert("Please fill in all account core credentials fields before proceeding.");
+                    return;
+                }
+            }
+        }
+
+        // Hide segments safely
+        document.getElementById(`stepSegment${currentStep}`).classList.remove('active');
+        document.getElementById(`stepSegment${targetStep}`).classList.add('active');
+
+        // Manage progress bar dot states updates dynamically
+        for (let i = 1; i <= 3; i++) {
+            const dot = document.getElementById(`dot${i}`);
+            if (i <= targetStep) {
+                dot.classList.add('active');
+            } else {
+                dot.classList.remove('active');
+            }
+            
+            // Connective pipeline tracking highlights
+            if (i < 3) {
+                const line = document.getElementById(`line${i}`);
+                if (i < targetStep) {
+                    line.classList.add('active');
+                } else {
+                    line.classList.remove('active');
+                }
+            }
+        }
+    }
+
+    // Conditional Archetype Sub-Panel Strategy Form Mapping Toggles
+    function toggleArchetypeContext() {
+        const chosenType = document.querySelector('input[name="engagementArchetype"]:checked').value;
+        const salaryBlock = document.getElementById('conditionalSalaryBlock');
+        const oneOffBlock = document.getElementById('conditionalOneOffBlock');
+
+        if (chosenType === 'SALARY') {
+            salaryBlock.classList.add('active');
+            oneOffBlock.classList.remove('active');
+        } else {
+            oneOffBlock.classList.add('active');
+            salaryBlock.classList.remove('active');
+            // Re-eval step states configuration sizes layout rules mapping
+            toggleTeamSizeCounter();
+        }
+    }
+
+    // Personnel Multi-Counter Stepper Visibility triggers (Your Explicit Specification Requirement 👥)
+    function toggleTeamSizeCounter() {
+        const capacityType = document.querySelector('input[name="workforceCapacity"]:checked').value;
+        const counterField = document.getElementById('teamSizeCounterField');
+
+        if (capacityType === 'TEAM') {
+            counterField.classList.remove('structural-hide');
+        } else {
+            counterField.classList.add('structural-hide');
+        }
+    }
+
+    // Basic Numeric Counter Adjuster Node limits setup values wrapper
+    function adjustCount(modifier) {
+        const countInput = document.getElementById('teamPersonnelCount');
+        let val = parseInt(countInput.value) + modifier;
+        if (val >= parseInt(countInput.min) && val <= parseInt(countInput.max)) {
+            countInput.value = val;
+        }
+    }
+</script>
+
+</body>
+<style>
+/* --- CORE INTERFACE CONFIGURATION TOKENS --- */
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary-blue: #3B82F6;       
+    --primary-hover: #2563EB;      
+    --bg-dark: #0B1329;            
+    --bg-sidebar: #111C38;         
+    --card-dark: #17254A;          
+    --card-highlight: #1E3066;     
+    --text-main: #F8FAFC;          
+    --text-muted: #94A3B8;         
+    --success: #10B981;            
+    --warning: #F59E0B;            
+    --border-color: #243763;       
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+/* --- MASTER TWO-COLUMN ARCHITECTURE VIEWPORT --- */
+.auth-wrapper {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* --- SIDE LOGO BRAND PANEL LAYOUT --- */
+.auth-brand-side {
+    background: linear-gradient(135deg, var(--bg-sidebar) 0%, var(--card-dark) 100%);
+    border-right: 1px solid var(--border-color);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+.brand-header { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 700; color: var(--text-main); }
+.brand-logo { width: 32px; height: 32px; fill: var(--primary-blue); }
+.brand-marketing-copy h2 { font-size: 2.2rem; font-weight: 800; line-height: 1.2; margin-bottom: 20px; color: #FFFFFF; letter-spacing: -0.5px; }
+.brand-marketing-copy p { font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; }
+.brand-footer-meta { font-size: 0.78rem; color: var(--border-color); font-weight: 500; }
+
+/* --- SECURITY FORMS NODE FIELD LOGIC --- */
+.auth-form-side {
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 720px;
+    width: 100%;
+    justify-self: center;
+}
+
+/* AUTH SLIDING NAV INTERFACE MECHANIC TABS */
+.auth-action-toggle-tabs {
+    display: flex; background-color: var(--bg-sidebar);
+    padding: 6px; border-radius: 10px; border: 1px solid var(--border-color);
+    margin-bottom: 40px; width: 100%; max-width: 460px;
+}
+.auth-tab-btn {
+    flex: 1; padding: 12px; border: none; background: transparent;
+    color: var(--text-muted); font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; border-radius: 6px; transition: all 0.2s;
+}
+.auth-tab-btn.active { background-color: var(--card-highlight); color: var(--text-main); }
+
+/* DATA STRUCTURE BLOCK SEGMENTS STATES INTERCHANGES */
+.auth-card-panel { display: none; width: 100%; max-width: 460px; }
+.auth-card-panel.active { display: block; animation: panelFade 0.3s ease-in-out forwards; }
+@keyframes panelFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+.card-intro-block { margin-bottom: 24px; }
+.card-intro-block h3 { font-size: 1.4rem; font-weight: 700; color: var(--text-main); }
+.card-intro-block p { font-size: 0.88rem; color: var(--text-muted); margin-top: 4px; }
+
+/* --- CORE INPUT GROUP WRAPPERS --- */
+.auth-form { display: flex; flex-direction: column; gap: 20px; }
+.form-field-node { display: flex; flex-direction: column; gap: 8px; }
+.form-field-node label { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.field-label-row { display: flex; justify-content: space-between; align-items: center; }
+.form-context-link { font-size: 0.82rem; color: var(--primary-blue); text-decoration: none; }
+.form-context-link:hover { text-decoration: underline; }
+
+.input-icon-group { position: relative; display: flex; align-items: center; }
+.input-icon-group i { position: absolute; left: 14px; color: var(--border-color); font-size: 1rem; transition: color 0.2s; }
+.auth-input-element {
+    width: 100%; background-color: var(--card-dark); border: 1px solid var(--border-color);
+    color: var(--text-main); padding: 12px 14px 12px 42px; border-radius: 8px; font-size: 0.92rem;
+    outline: none; transition: all 0.2s;
+}
+.auth-input-element:focus { border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
+.auth-input-element:focus + i { color: var(--primary-blue); }
+.auth-input-element.select-menu { padding-left: 14px; appearance: none; cursor: pointer; }
+
+/* --- MULTI-STEP PROGRESS BAR GRAPHICS --- */
+.progression-indicator-strip { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; width: 100%; position: relative; }
+.step-dot { display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; z-employerdash: 2; }
+.step-dot span { width: 28px; height: 28px; border-radius: 50%; background-color: var(--card-dark); border: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.82rem; font-weight: 700; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+.step-dot p { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.3px; }
+.step-dot.active span { background-color: var(--primary-blue); border-color: var(--primary-blue); color: #FFFFFF; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15); }
+.step-dot.active p { color: var(--text-main); }
+.step-connector { flex: 1; height: 2px; background-color: var(--border-color); margin-top: -16px; position: relative; z-employerdash: 1; transition: background-color 0.2s; }
+.step-connector.active { background-color: var(--primary-blue); }
+
+.form-step-segment { display: none; }
+.form-step-segment.active { display: flex; flex-direction: column; gap: 20px; animation: panelFade 0.2s ease-in-out; }
+
+/* --- STRATEGIC RADIO ARCHETYPE CARDS --- */
+.archetype-cards-selector { display: flex; flex-direction: column; gap: 14px; }
+.archetype-label-option { cursor: pointer; display: block; }
+.archetype-label-option input { display: none; }
+.archetype-custom-card {
+    background-color: var(--card-dark); border: 1px solid var(--border-color);
+    padding: 18px; border-radius: 10px; display: flex; gap: 16px; transition: all 0.2s;
+}
+.arch-icon { width: 40px; height: 40px; border-radius: 8px; background-color: var(--bg-sidebar); display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 1.1rem; flex-shrink: 0; }
+.arch-meta { display: flex; flex-direction: column; gap: 4px; }
+.arch-title { font-size: 0.95rem; font-weight: 600; color: var(--text-main); }
+.arch-meta p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; }
+.fee-badge { background-color: rgba(255,255,255,0.03); border: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.68rem; font-weight: 600; padding: 2px 8px; border-radius: 4px; width: max-content; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.2px;}
+
+/* Interactive Selection Highlights Checked states rules */
+.archetype-label-option input:checked + .archetype-custom-card { border-color: var(--primary-blue); background-color: var(--card-highlight); }
+.archetype-label-option input:checked + .archetype-custom-card .arch-icon { color: var(--primary-blue); background-color: rgba(59, 130, 246, 0.1); }
+.archetype-label-option input:checked + .archetype-custom-card .fee-badge { background-color: rgba(59, 130, 246, 0.15); border-color: rgba(59, 130, 246, 0.3); color: var(--text-main); }
+
+/* --- DYNAMIC CONDITIONAL PACK HOOK MECHANICS --- */
+.conditional-context-block { display: none; flex-direction: column; gap: 20px; }
+.conditional-context-block.active { display: flex; }
+.structural-hide { display: none !important; }
+
+/* REUSABLE SELECTION CAPACITY PILLS FOR ONE-OFFS */
+.capacity-radio-inline-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.capacity-radio-pill { cursor: pointer; }
+.capacity-radio-pill input { display: none; }
+.capacity-radio-pill span {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background-color: var(--card-dark); border: 1px solid var(--border-color);
+    padding: 12px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; color: var(--text-muted); transition: all 0.2s;
+}
+.capacity-radio-pill input:checked + span { background-color: var(--card-highlight); border-color: var(--primary-blue); color: var(--text-main); }
+
+/* --- ACTIVE NUMERIC STEPPER QUANTITY ATOMS (TEAM COMPONENT REQUIREMENT) --- */
+.numeric-stepper-wrapper {
+    background-color: rgba(245, 158, 11, 0.03); border: 1px dashed rgba(245, 158, 11, 0.2);
+    padding: 16px; border-radius: 8px; display: flex; flex-direction: column; gap: 10px; margin-top: 4px;
+}
+.alert-highlight-label { color: var(--warning) !important; font-weight: 700 !important; }
+.stepper-description { font-size: 0.78rem; color: var(--text-muted); line-height: 1.3; }
+.stepper-controls { display: flex; align-items: center; background-color: var(--bg-dark); border: 1px solid var(--border-color); border-radius: 6px; width: max-content; overflow: hidden; }
+.stepper-btn { background: transparent; border: none; color: var(--text-main); width: 36px; height: 36px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: background-color 0.2s; }
+.stepper-btn:hover { background-color: var(--card-dark); }
+.stepper-count-input { background: transparent; border: none; width: 44px; height: 36px; text-align: center; color: var(--warning); font-size: 0.95rem; font-weight: 700; outline: none; border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color); }
+
+/* SYSTEM CHECKBOX AGREEMENT PACK */
+.status-sync-agreement-box { padding: 16px; border: 1px solid var(--border-color); border-radius: 8px; background-color: var(--bg-sidebar); }
+.checkbox-control-wrapper { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.checkbox-control-wrapper input { display: none; }
+.checkbox-custom-box { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--border-color); background-color: var(--bg-dark); flex-shrink: 0; margin-top: 2px; position: relative; }
+.checkbox-control-wrapper input:checked + .checkbox-custom-box { background-color: var(--primary-blue); border-color: var(--primary-blue); }
+.checkbox-control-wrapper input:checked + .checkbox-custom-box::after { content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; font-size: 0.65rem; color: #fff; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.checkbox-label-text { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; user-select: none; }
+
+/* --- CORE BUTTON LAYOUT NAVIGATION FRAMEWORKS --- */
+.btn-auth-action-trigger {
+    width: 100%; background-color: var(--primary-blue); color: #FFFFFF;
+    border: none; padding: 14px; border-radius: 8px; font-size: 0.92rem;
+    font-weight: 600; cursor: pointer; transition: background-color 0.2s; margin-top: 10px;
+}
+.btn-auth-action-trigger:hover { background-color: var(--primary-hover); }
+
+.form-navigation-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 14px; }
+.btn-step-nav { padding: 12px 20px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; cursor: pointer; border: none; display: flex; align-items: center; gap: 8px; transition: all 0.2s; }
+.btn-step-nav.primary { background-color: var(--primary-blue); color: #fff; }
+.btn-step-nav.primary:hover { background-color: var(--primary-hover); }
+.btn-step-nav.primary.success { background-color: var(--success); }
+.btn-step-nav.primary.success:hover { background-color: #0d9488; }
+.btn-step-nav.outline { background-color: transparent; border: 1px solid var(--border-color); color: var(--text-muted); }
+.btn-step-nav.outline:hover { background-color: var(--card-dark); color: var(--text-main); }
+
+/* --- RESPONSIVE MEDIA PLATFORM MEDIA LAYOUT SYSTEMS --- */
+@media (max-width: 900px) {
+    .auth-wrapper { grid-template-columns: 1fr; }
+    .auth-brand-side { display: none; }
+}
+@media (max-width: 480px) {
+    .auth-form-side { padding: 40px 16px; }
+    .capacity-radio-inline-group { grid-template-columns: 1fr; }
+}
+</style>
+</html>
